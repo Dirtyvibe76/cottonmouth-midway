@@ -59,7 +59,16 @@ function renderTracks() {
     b.disabled=!t.published;
     b.setAttribute("aria-label","Play "+t.title);
     const meta=document.createElement("span");meta.className="track-album";meta.textContent=t.album+(t.published?" · Ready":" · Audio pending");
-    li.append(b,meta);list.append(li);
+    li.append(b,meta);
+    if(t.published){
+      const discuss=button("💬 Discuss","track-discuss",()=>{
+        select(t,false);
+        document.getElementById("songComments")?.scrollIntoView({behavior:"smooth",block:"start"});
+      });
+      discuss.setAttribute("aria-label","Read and leave comments on "+t.title);
+      li.append(discuss);
+    }
+    list.append(li);
   });
 }
 async function audioExists(src) {
