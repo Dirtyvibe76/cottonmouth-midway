@@ -136,7 +136,6 @@ async function load() {
 }
 search.addEventListener("input",render);
 load();
-}
 const application=document.getElementById("artistApplication");
 if(application){
   application.addEventListener("submit",event=>{
@@ -147,7 +146,7 @@ if(application){
     const channel=document.getElementById("applyChannel").value.trim();
     const raw=document.getElementById("applyTracks").value.trim();
     const about=document.getElementById("applyDescription").value.trim();
-    const urls=raw.split(/\\r?\\n/).map(x=>x.trim()).filter(Boolean);
+    const urls=raw.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
     if(!name || !parseChannel(channel)){
       error.textContent="Please provide an artist name and a valid YouTube channel link.";
       error.hidden=false;return;
@@ -168,7 +167,7 @@ if(application){
       "## Artist introduction",about||"(No introduction supplied)",
       "## Permission","I confirm I have permission to submit these videos for promotional consideration.",
       "## Review status","Pending review — not approved or automatically published."
-    ].join("\\n\\n");
+    ].join("\n\n");
     const dest=new URL("https://github.com/Dirtyvibe76/cottonmouth-midway/issues/new");
     dest.searchParams.set("title",title);
     dest.searchParams.set("body",body);
