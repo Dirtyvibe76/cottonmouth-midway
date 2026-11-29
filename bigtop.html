@@ -7,7 +7,7 @@
 <meta name="description" content="Step into the Big Top: guest artists, music videos and independent channels featured by Cottonmouth Clown.">
 <title>The Big Top — Guest Artists | Cottonmouth Clown</title>
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="bigtop.css?v=20261127-2">
+<link rel="stylesheet" href="bigtop.css?v=20261129-applications-1">
 </head>
 <body class="subpage bigtop-bg">
 <div class="projector" aria-hidden="true"></div>
@@ -55,11 +55,43 @@
     </div>
   </section>
 
+  <section class="bigtop-apply" id="join-the-bigtop" aria-labelledby="applyTitle">
+    <p class="bigtop-kicker">THE STAGE IS OPEN</p>
+    <h2 id="applyTitle">🎟 REQUEST A SPOT IN THE BIG TOP</h2>
+    <p>Independent artist? Want to put your music in front of the Midway family? Send us your channel and a few tracks for consideration. Every request is reviewed before anything is featured.</p>
+    <form id="artistApplication" class="bigtop-apply-form">
+      <div class="bigtop-field">
+        <label for="applyName">Artist / stage name <span aria-hidden="true">*</span></label>
+        <input id="applyName" name="artist" required maxlength="80" autocomplete="organization" placeholder="Your artist name">
+      </div>
+      <div class="bigtop-field">
+        <label for="applyChannel">YouTube channel URL <span aria-hidden="true">*</span></label>
+        <input id="applyChannel" name="channel" type="url" required maxlength="250" placeholder="https://www.youtube.com/@YourChannel">
+      </div>
+      <div class="bigtop-field bigtop-field-wide">
+        <label for="applyTracks">YouTube video links (up to 3) <span aria-hidden="true">*</span></label>
+        <textarea id="applyTracks" name="tracks" required maxlength="650" rows="3" placeholder="Paste one YouTube video URL per line"></textarea>
+      </div>
+      <div class="bigtop-field bigtop-field-wide">
+        <label for="applyDescription">Tell the Midway about your music</label>
+        <textarea id="applyDescription" name="description" maxlength="450" rows="3" placeholder="Your style, story, and why you'd like to join"></textarea>
+      </div>
+      <label class="bigtop-apply-consent">
+        <input type="checkbox" id="applyPermission" required>
+        <span>I have permission to submit these videos and request that they be considered for promotion.</span>
+      </label>
+      <p class="bigtop-apply-note">Applications are collected as <strong>public GitHub requests</strong>. You'll need a free GitHub account to complete the submission. Don't include personal contact details or private information. Sending a request does not guarantee a feature.</p>
+      <p id="applyError" class="bigtop-apply-error" role="alert" hidden></p>
+      <button class="bigtop-apply-button" type="submit">🎪 SUBMIT FEATURE REQUEST ↗</button>
+      <p class="bigtop-apply-note">The button opens a prefilled request on GitHub; review it and press <strong>Submit new issue</strong> there to finish.</p>
+    </form>
+  </section>
+
   <footer class="bigtop-footer">
     <p>Each performance plays through YouTube's official embedded player. Subscribe and support the original artist on their channel.</p>
     <p>© 2026 Broken Carousel Productions LLC · Cottonmouth Clown</p>
   </footer>
 </main>
-<script defer src="bigtop.js?v=20261127-2"></script>
+<script defer src="bigtop.js?v=20261129-applications-1"></script>
 </body>
 </html>
