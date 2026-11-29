@@ -1,0 +1,37 @@
+/* The Music Tent audience — per-track comments */
+.song-comments{width:min(100%,1180px);box-sizing:border-box;padding:clamp(19px,3vw,32px);border:2px solid #a55a30;border-radius:9px;background:linear-gradient(145deg,rgba(33,10,12,.97),rgba(10,5,8,.98));box-shadow:0 0 28px rgba(177,57,25,.2);color:#f2d5ba}
+.song-comments *{box-sizing:border-box}
+.song-comments-heading{border-bottom:1px solid #7e442c;padding-bottom:16px;margin-bottom:18px}
+.song-comments-heading h2{color:#ffb96c;font-size:clamp(1.5rem,3vw,2.3rem);margin:5px 0 10px;text-shadow:0 0 12px #722514}
+.song-comments-heading p{margin:0;line-height:1.6}
+.song-comments-list{display:grid;gap:13px}
+.song-comment{background:rgba(71,25,22,.38);border:1px solid #875035;border-radius:7px;padding:16px;overflow-wrap:anywhere}
+.song-comment-head{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap}
+.song-comment-head strong{color:#ffe1a9;font-size:1.03rem}
+.song-comment-head time{color:#d0ab97;font-size:.8rem}
+.song-comment-admin{font-size:.74rem;border:1px solid #d5a555;color:#ffd88e;background:#4a1e12;border-radius:4px;padding:4px 6px}
+.song-comment-text{margin:12px 0 0;white-space:pre-wrap;line-height:1.6;color:#f5ded1}
+.song-comment-report{margin-left:auto;border:1px solid #895d4a;color:#ddb9a5;background:#361515;border-radius:5px;padding:7px 11px;min-height:36px;cursor:pointer}
+.song-comment-report:hover,.song-comment-report:focus-visible{color:white;outline:2px solid #ffc583}
+.song-comments-status{color:#ffd39d;line-height:1.5}
+.song-comments-empty{color:#ddbca5;font-style:italic;text-align:center;padding:25px 8px}
+.song-comments-more{display:block;margin:18px auto;padding:11px 22px;min-height:44px;background:#51221c;border:1px solid #bb7b49;border-radius:5px;color:#ffe4bd;cursor:pointer;font-weight:bold}
+.song-comments-more:hover{background:#863622}
+.song-comments-auth{margin-top:22px;padding:18px;background:rgba(53,21,20,.65);border:1px solid #8a4c2c;border-radius:6px;line-height:1.6}
+.song-comments-auth a{color:#ffd180;font-weight:bold}
+.song-comments-form{display:grid;gap:12px;border-top:1px solid #75402e;margin-top:22px;padding-top:20px}
+.song-comments-form label{color:#ffdaac;font-weight:700}
+.song-comments-form textarea{background:#15090b;color:#fff4e4;border:1px solid #a66842;border-radius:5px;padding:13px;font:1rem Georgia,serif;width:100%;resize:vertical;line-height:1.55}
+.song-comments-actions{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;align-items:center}
+.song-comments-actions span{color:#d2ad9a;font-size:.88rem}
+.song-comments-actions button{background:#a62e1b;color:#fff3dd;border:2px solid #de9250;border-radius:5px;padding:12px 22px;min-height:47px;font:bold 1rem Georgia,serif;cursor:pointer}
+.song-comments-actions button:hover{background:#ca512a}
+.song-comments-actions button:disabled{opacity:.5}
+.song-comments-form textarea:focus-visible,.song-comments-actions button:focus-visible,.song-comments-more:focus-visible{outline:3px solid #ffd896;outline-offset:2px}
+.song-comments [hidden]{display:none!important}
+@media(max-width:650px){.song-comments{padding:16px}.song-comment{padding:13px}.song-comments-actions button{width:100%}}
+
+/* Direct discussion shortcut on each ready track */
+.jukebox-track .track-discuss{flex:none;background:#4b1c1c;color:#ffdfa9;border:1px solid #a56643;border-radius:5px;padding:8px 10px;min-height:36px;font:bold .83rem Georgia,serif;cursor:pointer}
+.jukebox-track .track-discuss:hover,.jukebox-track .track-discuss:focus-visible{background:#963e21;outline:2px solid #ffce8f}
+@media(max-width:800px){.jukebox-track .track-discuss{margin:0 0 8px 5px}.jukebox-track .track-album{padding-bottom:5px}}

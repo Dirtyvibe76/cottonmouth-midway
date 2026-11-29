@@ -7,8 +7,8 @@
 <title>Midway Staff · Moderator Panel</title>
 <link rel="stylesheet" href="style.css?v=20261129">
 <link rel="stylesheet" href="members.css?v=20261129-1">
-<link rel="stylesheet" href="moderation.css?v=20261129-artists-1">
-<script defer src="moderation.js?v=20261129-artists-1"></script>
+<link rel="stylesheet" href="moderation.css?v=20261129-songcomments-1">
+<script defer src="moderation.js?v=20261129-songcomments-1"></script>
 </head>
 <body class="subpage members-bg">
 <div class="projector" aria-hidden="true"></div>
@@ -29,6 +29,7 @@
   <button type="button" data-tab="members" aria-pressed="false">🎟 MEMBERS</button>
   <button type="button" data-tab="audit" aria-pressed="false">📜 ACTION HISTORY</button>
   <button type="button" data-tab="artists" aria-pressed="false" id="artistAdminTab" hidden>🎪 BIG TOP ARTISTS</button>
+  <button type="button" data-tab="songcomments" aria-pressed="false">🎵 SONG COMMENTS</button>
  </nav>
  <section id="modReports" class="mod-section" aria-labelledby="modReportsTitle">
    <h2 id="modReportsTitle">FLAGGED MESSAGES</h2>
@@ -63,6 +64,11 @@
     <button type="button" data-artist-state="all" aria-pressed="false">ALL</button>
    </div>
    <div id="modArtistsList" class="mod-list"></div>
+ </section>
+ <section id="modSongcomments" class="mod-section" aria-labelledby="modSongcommentsTitle" hidden>
+   <h2 id="modSongcommentsTitle">MUSIC TENT · COMMENTS</h2>
+   <p class="members-small">Review recent song comments and flagged posts. Remove violations, dismiss reports, or restore a comment if you are an administrator.</p>
+   <div id="modSongcommentsList" class="mod-list"></div>
  </section>
  <div id="modConfirm" class="mod-confirm" hidden role="dialog" aria-modal="true" aria-labelledby="modConfirmTitle">
   <div class="mod-confirm-box">

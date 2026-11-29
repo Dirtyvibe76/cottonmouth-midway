@@ -59,7 +59,16 @@ function renderTracks() {
     b.disabled=!t.published;
     b.setAttribute("aria-label","Play "+t.title);
     const meta=document.createElement("span");meta.className="track-album";meta.textContent=t.album+(t.published?" · Ready":" · Audio pending");
-    li.append(b,meta);list.append(li);
+    li.append(b,meta);
+    if(t.published){
+      const discuss=button("💬 Discuss","track-discuss",()=>{
+        select(t,false);
+        document.getElementById("songComments")?.scrollIntoView({behavior:"smooth",block:"start"});
+      });
+      discuss.setAttribute("aria-label","Read and leave comments on "+t.title);
+      li.append(discuss);
+    }
+    list.append(li);
   });
 }
 async function audioExists(src) {
@@ -74,6 +83,7 @@ async function select(t, autoplay=true) {
   const version=++requestVersion;
   audio.pause();audio.removeAttribute("src");audio.load();
   current=t;nowTitle.textContent=t.title;nowAlbum.textContent=t.album;
+  document.dispatchEvent(new CustomEvent("midway-song-selected",{detail:{id:t.id,title:t.title,album:t.album}}));
   seek.value=0;time.textContent="0:00 / 0:00";play.textContent="▶";renderTracks();
   notice("Checking available audio…");
   if(!t.published){play.disabled=true;notice("Audio for this track has not been uploaded to the website yet.");return;}

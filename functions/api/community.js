@@ -195,6 +195,14 @@ export async function onRequest({request,env}){
        ORDER BY a.id DESC LIMIT 80`).all();
      return respond({events:rows.results||[]});
    }
+   if(method==="GET"&&action==="mod_song_comments"){
+     const rows=await db(env).prepare(`SELECT c.id,c.song_id,c.body,c.created_at,c.is_removed,u.handle,u.display_name,u.role AS author_role,
+       (SELECT count(*) FROM song_comment_reports r WHERE r.comment_id=c.id) AS reports
+       FROM song_comments c JOIN community_users u ON u.id=c.user_id
+       ORDER BY CASE WHEN c.is_removed=0 AND EXISTS(SELECT 1 FROM song_comment_reports r WHERE r.comment_id=c.id) THEN 0 ELSE 1 END,
+       c.id DESC LIMIT 100`).all();
+     return respond({comments:rows.results||[]});
+   }
    if(method!=="POST")return bad("Unknown moderation action.",404);
    const b=await bodyJson(request);
    const note=String(b.reason||"").trim().slice(0,240);
@@ -203,6 +211,22 @@ export async function onRequest({request,env}){
    ).bind(me.id,kind,id,note).run();
    const id=Number(b.id);
    if(!Number.isSafeInteger(id)||id<1)return bad("Select a valid record.");
+   if(["mod_song_remove","mod_song_restore","mod_song_dismiss"].includes(action)){
+     const comment=await db(env).prepare(`SELECT c.id,u.role FROM song_comments c
+       JOIN community_users u ON u.id=c.user_id WHERE c.id=?`).bind(id).first();
+     if(!comment)return bad("Song comment not found.",404);
+     if(!isAdmin&&comment.role!=="member")return bad("Moderators cannot change staff comments.",403);
+     if(action==="mod_song_restore"&&!isAdmin)return bad("Only administrators may restore removed comments.",403);
+     if(action==="mod_song_remove"){
+       await db(env).prepare("UPDATE song_comments SET is_removed=1 WHERE id=?").bind(id).run();
+       await db(env).prepare("DELETE FROM song_comment_reports WHERE comment_id=?").bind(id).run();
+     }else if(action==="mod_song_restore"){
+       await db(env).prepare("UPDATE song_comments SET is_removed=0 WHERE id=?").bind(id).run();
+     }else{
+       await db(env).prepare("DELETE FROM song_comment_reports WHERE comment_id=?").bind(id).run();
+     }
+     await audit(action,id);return respond({ok:true});
+   }
    if(action==="mod_remove"||action==="mod_restore"||action==="mod_resolve"){
      const msg=await db(env).prepare(`SELECT m.id,m.user_id,u.role FROM community_messages m
        JOIN community_users u ON u.id=m.user_id WHERE m.id=?`).bind(id).first();
