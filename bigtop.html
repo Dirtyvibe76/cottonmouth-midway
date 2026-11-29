@@ -7,7 +7,7 @@
 <meta name="description" content="Step into the Big Top: guest artists, music videos and independent channels featured by Cottonmouth Clown.">
 <title>The Big Top — Guest Artists | Cottonmouth Clown</title>
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="bigtop.css?v=20261129-applications-1">
+<link rel="stylesheet" href="bigtop.css?v=20261129-nologin-1">
 </head>
 <body class="subpage bigtop-bg">
 <div class="projector" aria-hidden="true"></div>
@@ -69,6 +69,10 @@
         <label for="applyChannel">YouTube channel URL <span aria-hidden="true">*</span></label>
         <input id="applyChannel" name="channel" type="url" required maxlength="250" placeholder="https://www.youtube.com/@YourChannel">
       </div>
+      <div class="bigtop-field">
+        <label for="applyEmail">Contact email (optional; private)</label>
+        <input id="applyEmail" name="email" type="email" maxlength="180" autocomplete="email" placeholder="Only if you want a reply">
+      </div>
       <div class="bigtop-field bigtop-field-wide">
         <label for="applyTracks">YouTube video links (up to 3) <span aria-hidden="true">*</span></label>
         <textarea id="applyTracks" name="tracks" required maxlength="650" rows="3" placeholder="Paste one YouTube video URL per line"></textarea>
@@ -81,10 +85,15 @@
         <input type="checkbox" id="applyPermission" required>
         <span>I have permission to submit these videos and request that they be considered for promotion.</span>
       </label>
-      <p class="bigtop-apply-note">Applications are collected as <strong>public GitHub requests</strong>. You'll need a free GitHub account to complete the submission. Don't include personal contact details or private information. Sending a request does not guarantee a feature.</p>
+      <div class="bigtop-field bigtop-hidden-field" aria-hidden="true">
+        <label for="applyWebsite">Leave this field blank</label>
+        <input id="applyWebsite" name="website" tabindex="-1" autocomplete="off">
+      </div>
+      <p class="bigtop-apply-note">No GitHub account or sign-in needed. Requests go privately to the Midway for review, not to the public lineup. Contact email is optional and used only for replies. Submission does not guarantee a feature.</p>
       <p id="applyError" class="bigtop-apply-error" role="alert" hidden></p>
-      <button class="bigtop-apply-button" type="submit">🎪 SUBMIT FEATURE REQUEST ↗</button>
-      <p class="bigtop-apply-note">The button opens a prefilled request on GitHub; review it and press <strong>Submit new issue</strong> there to finish.</p>
+      <p id="applySuccess" class="bigtop-apply-success" role="status" aria-live="polite" hidden></p>
+      <button id="applySubmit" class="bigtop-apply-button" type="submit" disabled>CHECKING THE GATES…</button>
+      <p class="bigtop-apply-note" id="applyAvailability" role="status" aria-live="polite">Checking whether the application booth is open…</p>
     </form>
   </section>
 
@@ -93,6 +102,6 @@
     <p>© 2026 Broken Carousel Productions LLC · Cottonmouth Clown</p>
   </footer>
 </main>
-<script defer src="bigtop.js?v=20261129-applications-1"></script>
+<script defer src="bigtop.js?v=20261129-nologin-1"></script>
 </body>
 </html>
