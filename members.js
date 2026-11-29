@@ -16,8 +16,8 @@ const api=async(action,body)=>{
   return result;
 };
 const setNotice=(msg,error=false)=>{notice.textContent=msg;notice.classList.toggle("members-error",error);notice.hidden=!msg;};
-function showAuth(){$("staffEntrance").hidden=true;member=null;if(poll){clearInterval(poll);poll=null}auth.hidden=false;chat.hidden=true;}
-function showChat(u){member=u;$("staffEntrance").hidden=!(u.role==="moderator"||u.role==="admin");auth.hidden=true;chat.hidden=false;last=0;log.replaceChildren();$("memberIdentity").textContent="Signed in as "+u.name+" (@"+u.handle+")";setNotice("");loadMessages();poll=setInterval(()=>{if(!document.hidden)loadMessages()},6500);}
+function showAuth(){$("passwordSection").hidden=true;$("staffEntrance").hidden=true;member=null;if(poll){clearInterval(poll);poll=null}auth.hidden=false;chat.hidden=true;}
+function showChat(u){member=u;$("passwordSection").hidden=false;$("staffEntrance").hidden=!(u.role==="moderator"||u.role==="admin");auth.hidden=true;chat.hidden=false;last=0;log.replaceChildren();$("memberIdentity").textContent="Signed in as "+u.name+" (@"+u.handle+")";setNotice("");loadMessages();poll=setInterval(()=>{if(!document.hidden)loadMessages()},6500);}
 function addMessage(m){
   const row=document.createElement("article");row.className="members-chat-row";
   const head=document.createElement("div");head.className="members-message-top";
@@ -70,6 +70,20 @@ $("messageForm").addEventListener("submit",async e=>{
  const button=e.currentTarget.querySelector("button");button.disabled=true;
  try{await api("send",{text});input.value="";setNotice("");await loadMessages();}
  catch(err){setNotice(err.message,true)}finally{button.disabled=false;input.focus()}
+});
+$("passwordForm").addEventListener("submit",async event=>{
+ event.preventDefault();
+ const form=event.currentTarget,button=form.querySelector("button[type=submit]");
+ const oldPassword=$("currentPassword").value,newPassword=$("newPassword").value;
+ const confirmPassword=$("confirmPassword").value,feedback=$("passwordStatus");
+ if(newPassword!==confirmPassword){feedback.textContent="New passwords do not match.";return}
+ if(newPassword.length<12||newPassword.length>128){feedback.textContent="New password must be 12–128 characters.";return}
+ button.disabled=true;feedback.textContent="Updating password…";
+ try{
+  const result=await api("change_password",{oldPassword,newPassword});
+  form.reset();feedback.textContent=result.message||"Password updated.";
+ }catch(error){feedback.textContent=error.message}
+ finally{button.disabled=false}
 });
 initialize();
 })();
