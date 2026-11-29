@@ -136,4 +136,44 @@ async function load() {
 }
 search.addEventListener("input",render);
 load();
+const application=document.getElementById("artistApplication");
+if(application){
+  application.addEventListener("submit",event=>{
+    event.preventDefault();
+    const error=document.getElementById("applyError");
+    error.hidden=true;
+    const name=document.getElementById("applyName").value.trim();
+    const channel=document.getElementById("applyChannel").value.trim();
+    const raw=document.getElementById("applyTracks").value.trim();
+    const about=document.getElementById("applyDescription").value.trim();
+    const urls=raw.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+    if(!name || !parseChannel(channel)){
+      error.textContent="Please provide an artist name and a valid YouTube channel link.";
+      error.hidden=false;return;
+    }
+    if(urls.length<1 || urls.length>3 || urls.some(u=>!parseVideo(u))){
+      error.textContent="Please provide 1 to 3 valid YouTube video links, one per line.";
+      error.hidden=false;return;
+    }
+    if(!document.getElementById("applyPermission").checked){
+      error.textContent="Please confirm you have permission to submit these videos.";
+      error.hidden=false;return;
+    }
+    const title="[Big Top artist request] "+name;
+    const body=[
+      "## Artist name",name,
+      "## Official YouTube channel",channel,
+      "## Suggested videos",...urls.map((url,i)=>(i+1)+". "+url),
+      "## Artist introduction",about||"(No introduction supplied)",
+      "## Permission","I confirm I have permission to submit these videos for promotional consideration.",
+      "## Review status","Pending review — not approved or automatically published."
+    ].join("\n\n");
+    const dest=new URL("https://github.com/Dirtyvibe76/cottonmouth-midway/issues/new");
+    dest.searchParams.set("title",title);
+    dest.searchParams.set("body",body);
+    // No external server receives the form data until the visitor chooses to
+    // publish the pre-filled issue themselves, while logged in to GitHub.
+    window.location.assign(dest.toString());
+  });
+}
 })();
