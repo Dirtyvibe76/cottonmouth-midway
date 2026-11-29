@@ -173,6 +173,7 @@ export async function onRequest({request,env}){
    ).bind(id).first();
    if(!target)return bad("Member not found.",404);
    if(target.id===me.id)return bad("You cannot moderate your own account.",403);
+   if(target.role==="admin")return bad("Administrator accounts are protected; manage them directly in Cloudflare.",403);
    if(!isAdmin&&target.role!=="member")return bad("Only administrators may manage staff.",403);
    if(action==="mod_mute"){
      const hours=Number(b.hours);
