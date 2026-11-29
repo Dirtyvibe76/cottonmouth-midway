@@ -61,3 +61,24 @@
  .bigtop-stage{grid-template-columns:minmax(0,1fr)!important;min-height:0}
  .bigtop-stage .bigtop-video{order:-1}
 }
+
+
+/* Apply to play the Big Top — submissions require owner review */
+.bigtop-apply{width:min(100%,1250px);background:linear-gradient(155deg,rgba(44,12,15,.95),rgba(13,5,8,.96));border:2px solid #b56b35;border-radius:10px;padding:clamp(20px,3vw,38px);box-shadow:0 0 28px rgba(196,65,24,.24);scroll-margin-top:24px}
+.bigtop-apply h2{color:#ffbb71;font-size:clamp(1.5rem,3vw,2.3rem);margin:10px 0}
+.bigtop-apply>p{line-height:1.6;color:#f1d0ba;max-width:900px}
+.bigtop-apply-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 22px;margin-top:23px}
+.bigtop-field{display:flex;flex-direction:column;gap:8px;min-width:0}
+.bigtop-field-wide{grid-column:1/-1}
+.bigtop-field label{color:#ffe2b1;font-weight:bold}
+.bigtop-field input,.bigtop-field textarea{width:100%;min-width:0;box-sizing:border-box;padding:13px 14px;color:#fff5e7;font:1rem Georgia,serif;background:#16090d;border:1px solid #ba7344;border-radius:5px}
+.bigtop-field textarea{resize:vertical;line-height:1.5}
+.bigtop-field input:focus-visible,.bigtop-field textarea:focus-visible{outline:2px solid #ffc276;outline-offset:2px}
+.bigtop-apply-consent{display:flex;grid-column:1/-1;gap:11px;align-items:flex-start;color:#f6d3ad;line-height:1.5}
+.bigtop-apply-consent input{height:20px;width:20px;flex:none;accent-color:#bd4b23;margin-top:2px}
+.bigtop-apply-note{grid-column:1/-1;color:#d8b4a2;font-size:.92rem;line-height:1.6;margin:0}
+.bigtop-apply-error{grid-column:1/-1;color:#ffd097;background:#4d1514;border:1px solid #d98249;padding:12px;border-radius:4px;margin:0}
+.bigtop-apply-error[hidden]{display:none}
+.bigtop-apply-button{grid-column:1/-1;min-height:54px;padding:14px 24px;background:#982919;border:2px solid #e9a85c;color:white;font:bold 1.1rem Georgia,serif;border-radius:5px;cursor:pointer;justify-self:start}
+.bigtop-apply-button:hover,.bigtop-apply-button:focus-visible{background:#c44724;outline:2px solid #ffd089;outline-offset:2px}
+@media(max-width:700px){.bigtop-apply-form{grid-template-columns:minmax(0,1fr)}.bigtop-field{grid-column:1/-1}.bigtop-apply-button{width:100%}}
