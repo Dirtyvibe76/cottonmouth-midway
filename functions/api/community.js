@@ -157,9 +157,12 @@ export async function onRequest({request,env}){
    if(enabled){
     if(!title||!artist||!link)return bad("Supply the show title, artist, and YouTube link.");
     let u;try{u=new URL(link);}catch{return bad("Use a valid YouTube link.");}
-    if(u.protocol!=="https:"||!["youtube.com","www.youtube.com","youtu.be"].includes(u.hostname)
-      ||(!/^\/(?:watch|live|shorts)\b/.test(u.pathname)&&u.hostname!=="youtu.be"))
+    if(u.protocol!=="https:"||!["youtube.com","www.youtube.com","youtu.be"].includes(u.hostname))
       return bad("Only official YouTube video or live links are supported.");
+    const videoId=u.hostname==="youtu.be"?u.pathname.slice(1):
+      u.pathname==="/watch"?u.searchParams.get("v"):
+      u.pathname.match(/^\/(?:live|shorts)\/([A-Za-z0-9_-]{11})(?:\/|$)/)?.[1];
+    if(!/^[A-Za-z0-9_-]{11}$/.test(videoId||""))return bad("Enter a valid YouTube video or live-show link.");
     if(!/\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z/.test(start)
       ||!/\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z/.test(end))return bad("Use valid UTC show times.");
     const from=Date.parse(start),to=Date.parse(end);
