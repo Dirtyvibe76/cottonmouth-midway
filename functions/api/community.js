@@ -55,6 +55,14 @@ export async function onRequest({request,env}){
  }
  if(!await safeGet(env))return bad("The Midway Members booth is not configured yet.",503);
  try{
+ if(method==="GET"&&action==="probe"){
+  const checks={};
+  try{checks.hash=!!(await sha("probe"))}catch(e){checks.hashError=String(e?.name||"fail")}
+  try{checks.users=!!(await db(env).prepare("SELECT count(*) AS n FROM community_users").first())}catch(e){checks.usersError=String(e?.name||"fail")}
+  try{checks.attempts=await recent(env,"probe","login-fail",30)>=0}catch(e){checks.attemptsError=String(e?.name||"fail")}
+  try{checks.derive=!!(await derive("probe","0".repeat(64)))}catch(e){checks.deriveError=String(e?.name||"fail")}
+  return respond(checks);
+ }
  if(method==="GET"&&action==="status")return respond({ready:true});
  if(method==="GET"&&action==="me"){
    const u=await current(request,env);return respond({member:u?userView(u):null});
