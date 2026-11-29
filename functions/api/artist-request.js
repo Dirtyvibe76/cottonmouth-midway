@@ -104,14 +104,14 @@ export async function onRequestPost({request,env}){
           "Content-Type":"application/json"
         },
         body:JSON.stringify({
-          to:[env.BIGTOP_NOTIFY_TO],
+          to:env.BIGTOP_NOTIFY_TO,
           from:env.BIGTOP_NOTIFY_FROM,
           subject:"[Midway Big Top] New artist request: "+name,
           text:notice
         })
       });
       const result=await response.json().catch(()=>null);
-      if(!response.ok||!result?.success||result?.result?.suppressed_recipients?.length)
+      if(!response.ok||!result?.success||result?.result?.suppressed_recipients?.length||result?.result?.permanent_bounces?.length)
         throw new Error("Cloudflare Email Sending rejected the message");
     }catch(e){
       notificationStatus="failed";
