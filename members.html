@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#14090d">
+<meta name="description" content="Join the Midway family. Sign up for an account and chat with other Cottonmouth Clown fans.">
+<title>Midway Members & Chat | Cottonmouth Clown</title>
+<link rel="stylesheet" href="style.css?v=20261129">
+<link rel="stylesheet" href="members.css?v=20261129-1">
+<script defer src="members.js?v=20261129-1"></script>
+</head>
+<body class="subpage members-bg">
+<div class="projector" aria-hidden="true"></div>
+<main class="subpage-wrap members-page">
+<a href="index.html" class="back-button">← BACK TO THE MIDWAY</a>
+<header class="members-header">
+ <p class="members-eyebrow">THE GATES ARE OPEN TO THE FAMILY</p>
+ <h1>🎪 MIDWAY MEMBERS 🎪</h1>
+ <p>Different stories. One strange family. Come as you are, treat each other like people, and enjoy the show.</p>
+ <p class="members-intro-note">An independent fan community for adults 18+. Public group chat, not private messaging.</p>
+</header>
+<div id="membersNotice" class="members-notice" role="status" aria-live="polite">Checking the Members Tent...</div>
+<section id="memberAuth" class="members-auth" hidden aria-label="Sign up or sign in">
+ <div class="members-auth-card">
+  <h2>🎟 JOIN THE FAMILY</h2>
+  <p>No GitHub account required. Choose a handle and password to create a Midway membership.</p>
+  <form id="registerForm">
+   <label for="regHandle">Your handle <small>(3–24 letters, numbers, or underscores)</small></label>
+   <input id="regHandle" name="handle" minlength="3" maxlength="24" pattern="[A-Za-z0-9_]{3,24}" required autocomplete="username" placeholder="midway_traveler">
+   <label for="regName">Display name <small>(shown in chat)</small></label>
+   <input id="regName" name="name" minlength="2" maxlength="40" required placeholder="How you want to be known">
+   <label for="regPass">Password <small>(at least 12 characters)</small></label>
+   <input id="regPass" name="password" type="password" minlength="12" maxlength="128" required autocomplete="new-password">
+   <div class="members-trap" aria-hidden="true"><label for="regWebsite">Leave blank</label><input id="regWebsite" name="website" tabindex="-1" autocomplete="off"></div>
+   <label class="members-check"><input type="checkbox" name="adult" required> I am 18 or older.</label>
+   <label class="members-check"><input type="checkbox" name="rules" required> I agree to the <a href="#communityRules">chat rules</a>.</label>
+   <button type="submit">JOIN THE MIDWAY</button>
+  </form>
+  <p class="members-small">No email is required. There is no password recovery yet, so keep your login details somewhere safe. Never reuse an important password.</p>
+ </div>
+ <div class="members-auth-card">
+  <h2>🎩 WELCOME BACK</h2>
+  <p>Already have a Midway account? The family is right through here.</p>
+  <form id="loginForm">
+   <label for="loginHandle">Handle</label>
+   <input id="loginHandle" name="handle" required autocomplete="username">
+   <label for="loginPass">Password</label>
+   <input id="loginPass" name="password" type="password" required autocomplete="current-password">
+   <button type="submit">ENTER MEMBER CHAT</button>
+  </form>
+ </div>
+</section>
+<section id="membersChat" class="members-chat" hidden aria-labelledby="chatHeading">
+ <div class="members-chat-header">
+  <div><p class="members-eyebrow">THE MIDWAY COMMONS</p><h2 id="chatHeading">🎪 THE FAMILY CHAT</h2><p id="memberIdentity"></p></div>
+  <button id="logoutBtn" class="members-secondary" type="button">SIGN OUT</button>
+ </div>
+ <p class="members-small">This is a public room for signed-in members. Messages are visible to other members. Do not share private information. The chat refreshes automatically.</p>
+ <div id="chatLog" class="members-chat-log" role="log" aria-live="polite" aria-label="Member chat messages"><p>Opening the chat...</p></div>
+ <form id="messageForm" class="members-send">
+  <label for="messageText">Your message</label>
+  <div class="members-send-row"><input id="messageText" maxlength="400" required autocomplete="off" placeholder="Say something to the Midway family..."><button type="submit">SEND ↗</button></div>
+  <p class="members-small">400 characters max · Please allow 6 seconds between messages. Use “Report” beside a message if it violates the rules.</p>
+ </form>
+</section>
+<section id="communityRules" class="members-rules" aria-labelledby="rulesHeading">
+ <h2 id="rulesHeading">THE MIDWAY RULES</h2>
+ <p><strong>Everyone has a place here.</strong> No harassment, threats, hate speech, impersonation, spam, unwanted sexual content, or sharing anyone's private information. Be respectful of other artists and members. Chat may be moderated, removed, or access restricted for violations.</p>
+ <p class="members-small">Accounts use a handle and a salted password hash. Login sessions are stored in a secure cookie. Your display name, handle, and posts are shared with other members. No public member list is provided. For now, member support and moderation are handled by the site owner.</p>
+</section>
+<footer class="members-footer">© 2026 Broken Carousel Productions LLC · Cottonmouth Clown</footer>
+</main>
+</body>
+</html>
