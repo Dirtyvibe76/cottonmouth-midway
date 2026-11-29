@@ -25,7 +25,7 @@ const video=value=>{
   }catch{return null}
 };
 const ready=async env=>{
-  if(!env.ARTIST_REQUESTS_DB || !env.RATE_LIMIT_SECRET || !env.EMAIL || !env.BIGTOP_NOTIFY_TO || !env.BIGTOP_NOTIFY_FROM)return false;
+  if(!env.ARTIST_REQUESTS_DB || !env.RATE_LIMIT_SECRET || !env.CLOUDFLARE_EMAIL_TOKEN || !env.BIGTOP_NOTIFY_TO || !env.BIGTOP_NOTIFY_FROM)return false;
   try{await env.ARTIST_REQUESTS_DB.prepare("SELECT id, notification_status FROM artist_requests LIMIT 1").first();return true}
   catch{return false}
 };
@@ -97,12 +97,22 @@ export async function onRequestPost({request,env}){
     ].join("\n");
     let notificationStatus="sent";
     try{
-      await env.EMAIL.send({
-        to:env.BIGTOP_NOTIFY_TO,
-        from:env.BIGTOP_NOTIFY_FROM,
-        subject:"[Midway Big Top] New artist request: "+name,
-        text:notice
+      const response=await fetch("https://api.cloudflare.com/client/v4/accounts/bcf10bec02c63f13c4d058ca802504d1/email/sending/send",{
+        method:"POST",
+        headers:{
+          "Authorization":"Bearer "+env.CLOUDFLARE_EMAIL_TOKEN,
+          "Content-Type":"application/json"
+        },
+        body:JSON.stringify({
+          to:[env.BIGTOP_NOTIFY_TO],
+          from:env.BIGTOP_NOTIFY_FROM,
+          subject:"[Midway Big Top] New artist request: "+name,
+          text:notice
+        })
       });
+      const result=await response.json().catch(()=>null);
+      if(!response.ok||!result?.success||result?.result?.suppressed_recipients?.length)
+        throw new Error("Cloudflare Email Sending rejected the message");
     }catch(e){
       notificationStatus="failed";
       console.error("Big Top email notification failed for request",requestId,e?.code||"send_error");
