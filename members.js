@@ -35,7 +35,7 @@ function addMessage(m){
 async function loadMessages(){
  if(loading||!member)return;loading=true;
  try{
-   const out=await api("messages",last);
+   const out=await api("messages&after="+encodeURIComponent(last));
    const wasAtBottom=log.scrollTop+log.clientHeight>=log.scrollHeight-80;
    if(!last&&(!out.messages||!out.messages.length)){const p=document.createElement("p");p.className="members-empty";p.textContent="You're the first to arrive. Say hello!";log.append(p);}
    if(out.messages?.length){
