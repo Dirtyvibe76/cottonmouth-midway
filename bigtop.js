@@ -115,10 +115,10 @@ async function load() {
         if(Array.isArray(result.artists))approved=result.artists;
       }
     }catch{ /* Preserve the established manually curated lineup. */ }
-    const channels=new Set(data.artists.map(a=>typeof a?.channel==="string"?a.channel.replace(/\\/$/,"").toLowerCase():""));
+    const channels=new Set(data.artists.map(a=>typeof a?.channel==="string"?a.channel.replace(new RegExp("/$"),"").toLowerCase():""));
     for(const a of approved){
       if(!a||typeof a.channel!=="string")continue;
-      const key=a.channel.replace(/\\/$/,"").toLowerCase();
+      const key=a.channel.replace(new RegExp("/$"),"").toLowerCase();
       if(!channels.has(key)){data.artists.push(a);channels.add(key);}
     }
     artists=data.artists.map(a=>{
