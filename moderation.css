@@ -42,3 +42,11 @@
 .mod-staff-link{color:#ffe0a8;border:1px solid #c17a48;border-radius:5px;display:inline-flex;align-items:center;padding:8px 13px;margin:8px 0;text-decoration:none;background:#662019}
 .mod-staff-link:hover{background:#a73b23}
 @media(max-width:730px){.mod-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.mod-section{padding:13px}.mod-search-row{flex-wrap:wrap}.mod-search-row button{width:100%}.mod-tabs button{flex:1 1 140px}.mod-confirm-box{padding:17px}.moderation-page{padding:18px 9px 30px}}
+
+/* Big Top guest artist application review */
+.mod-artist-filters{margin:16px 0 22px}
+.mod-artist-filters button[aria-pressed="true"]{background:#bc4a25;outline:2px solid #edba79}
+.mod-artist-videos{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.mod-artist-link{color:#ffe1a2;text-underline-offset:4px;overflow-wrap:anywhere}
+.mod-artist-videos .mod-artist-link{padding:10px 13px;display:inline-flex;min-height:44px;align-items:center;border:1px solid #b36c43;border-radius:5px;background:#3d1613;text-decoration:none}
+.mod-artist-link:hover,.mod-artist-link:focus-visible{color:#fff;outline:2px solid #ffcf86}
