@@ -14,10 +14,10 @@ The form POSTs to `/api/artist-request` (a **Cloudflare Pages Function**) and st
 5. In Cloudflare **Email Service → Email Sending**, enable outbound email for `cottonmouthclown.com` (the sending domain must be onboarded). Verify your chosen **destination email address** in Cloudflare Email Service.
 6. In the Pages project's **Settings → Bindings** (production), add a **Send Email** binding named exactly `EMAIL`. Restrict its destination to the verified recipient address if the dashboard offers that option.
 7. Under **Settings → Variables and Secrets** (production), add two text variables:
-   - `BIGTOP_NOTIFY_TO` — the **verified email address** you want the alerts delivered to.
+   - `BIGTOP_NOTIFY_TO` — **Therealcottonmouthclown@gmail.com** (the destination you've selected; verify this inbox in Cloudflare before activation).
    - `BIGTOP_NOTIFY_FROM` — a sender on your onboarded domain, such as `notifications@cottonmouthclown.com` (use the address approved for Cloudflare Email Sending).
 8. Redeploy the production Pages deployment so all bindings and variables take effect. Verify that the endpoint returns JSON `{"ready":true}` at `https://cottonmouthclown.com/api/artist-request`. Reload the Big Top and confirm that **SEND MY REQUEST** is enabled.
-9. Test one application with your own YouTube links, confirm the notification email arrives at the verified recipient, and inspect its row in the D1 console. Its `status` should be `pending` and `notification_status` should be `sent`.
+9. Test one application with your own YouTube links, confirm the notification email arrives at **Therealcottonmouthclown@gmail.com**, and inspect its row in the D1 console. Its `status` should be `pending` and `notification_status` should be `sent`.
 
 **Deployment prerequisite:** This repository must be built/deployed through a **Cloudflare Pages project with Functions enabled** and the repository root as its Pages output. If the site is deployed only as static assets or via a separately configured Worker, the `functions/` directory will not automatically create the endpoint; the route must be integrated with that deployment instead.
 
