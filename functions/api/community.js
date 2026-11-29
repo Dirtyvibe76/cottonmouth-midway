@@ -102,6 +102,23 @@ export async function onRequest({request,env}){
    return respond({ok:true},200,{"set-cookie":clearCookie});
  }
  const me=await current(request,env);if(!me)return bad("Sign in to enter the Midway chat.",401);
+ if(method==="POST"&&action==="change_password"){
+   const b=await bodyJson(request);
+   const oldPassword=typeof b.oldPassword==="string"?b.oldPassword:"";
+   const newPassword=typeof b.newPassword==="string"?b.newPassword:"";
+   if(oldPassword.length>128||newPassword.length<12||newPassword.length>128)
+     return bad("Choose a new password of 12–128 characters.");
+   if(oldPassword===newPassword)return bad("Use a different new password.");
+   const u=await db(env).prepare("SELECT password_salt,password_hash FROM community_users WHERE id=?").bind(me.id).first();
+   if(!u)return bad("Account not found.",404);
+   const previous=await derive(oldPassword,u.password_salt,getSecret(env));
+   if(previous!==u.password_hash)return bad("Current password is incorrect.",403);
+   const salt=random();
+   const digest=await derive(newPassword,salt,getSecret(env));
+   await db(env).prepare("UPDATE community_users SET password_salt=?,password_hash=? WHERE id=?").bind(salt,digest,me.id).run();
+   await db(env).prepare("DELETE FROM community_sessions WHERE user_id=? AND token_hash<>?").bind(me.id,me.token_hash).run();
+   return respond({ok:true,message:"Password changed. Other sessions have been signed out."});
+ }
  const isStaff=me.role==="moderator"||me.role==="admin";
  const isAdmin=me.role==="admin";
  if(action.startsWith("mod_")){
