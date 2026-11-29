@@ -12,7 +12,7 @@ The form POSTs to `/api/artist-request` (a **Cloudflare Pages Function**) and st
 3. Open **Workers & Pages → your Pages project → Settings → Bindings** for the **production** environment. Add a **D1 database** binding named exactly `ARTIST_REQUESTS_DB`, pointing to `cottonmouth-bigtop-requests`.
 4. Under **Settings → Variables and Secrets** (production), add an **encrypted secret** named `RATE_LIMIT_SECRET` with a unique randomly generated value (e.g. a fresh 32-byte hex string). **Do not commit this value** to GitHub.
 5. In Cloudflare **Email Service → Email Sending**, enable outbound email for `cottonmouthclown.com` (the sending domain must be onboarded). Verify your chosen **destination email address** in Cloudflare Email Service.
-6. In the Pages project's **Settings → Bindings** (production), add a **Send Email** binding named exactly `EMAIL`. Restrict its destination to the verified recipient address if the dashboard offers that option.
+6. In Cloudflare profile → API Tokens, create a **scoped API token** with **Account → Email Sending → Edit** permission, scoped only to the account that owns this site. In the Pages project's **Settings → Variables and Secrets** (production), save the token as an encrypted **Secret** named `CLOUDFLARE_EMAIL_TOKEN`. Never commit the token to GitHub.
 7. Under **Settings → Variables and Secrets** (production), add two text variables:
    - `BIGTOP_NOTIFY_TO` — **Therealcottonmouthclown@gmail.com** (the destination you've selected; verify this inbox in Cloudflare before activation).
    - `BIGTOP_NOTIFY_FROM` — a sender on your onboarded domain, such as `notifications@cottonmouthclown.com` (use the address approved for Cloudflare Email Sending).
@@ -64,6 +64,8 @@ Official documentation: https://developers.cloudflare.com/pages/functions/bindin
 
 ## Email notification behavior
 
-On successful submission, the function **first stores the application in D1**, then tries to send an email to `BIGTOP_NOTIFY_TO` using the Cloudflare `EMAIL` send binding. The message includes the artist name, their channel, submitted videos, introduction, optional reply email, and database request ID. It does not automatically approve the artist or send an email to the applicant.
+On successful submission, the function **first stores the application in D1**, then tries to send an email to `BIGTOP_NOTIFY_TO` using the Cloudflare Email Sending REST API and encrypted `CLOUDFLARE_EMAIL_TOKEN`. The message includes the artist name, their channel, submitted videos, introduction, optional reply email, and database request ID. It does not automatically approve the artist or send an email to the applicant.
 
 If Cloudflare's mail service rejects a notification, the application is **not lost**: its `notification_status` is set to `failed` for later inspection in D1. A `sent` status means the email service accepted the message, not that a recipient opened it. Cloudflare sending requires a verified recipient on the Free plan and an onboarded sending domain. [Email Service setup](https://developers.cloudflare.com/email-service/) · [Workers email API](https://developers.cloudflare.com/email-service/api/send-emails/workers-api/)
+
+**Implementation note:** Pages Functions here uses the Cloudflare Email Sending REST API, not a native Workers `send_email` binding, because the Pages project binding UI does not offer one. The token must have **Email Sending Write/Edit** permissions scoped to this Cloudflare account.
