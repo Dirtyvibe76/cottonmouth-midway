@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14090d">
+<meta name="robots" content="noindex,nofollow">
+<title>Midway Staff · Moderator Panel</title>
+<link rel="stylesheet" href="style.css?v=20261129">
+<link rel="stylesheet" href="members.css?v=20261129-1">
+<link rel="stylesheet" href="moderation.css?v=20261129-1">
+<script defer src="moderation.js?v=20261129-1"></script>
+</head>
+<body class="subpage members-bg">
+<div class="projector" aria-hidden="true"></div>
+<main class="subpage-wrap moderation-page">
+<a href="members.html" class="back-button">← BACK TO MEMBER CHAT</a>
+<header class="members-header">
+ <p class="members-eyebrow">STAFF ENTRANCE · AUTHORIZED PERSONNEL ONLY</p>
+ <h1>🎩 MIDWAY MODERATION</h1>
+ <p>Keep the Midway safe without closing the gates. All actions are recorded.</p>
+</header>
+<p id="modStatus" role="status" aria-live="polite" class="members-notice">Checking staff credentials…</p>
+<div id="modPanel" hidden>
+ <div class="mod-staffline"><p id="modIdentity"></p><button id="refreshMod" type="button" class="members-secondary">↻ REFRESH</button></div>
+ <div id="modStats" class="mod-stats" aria-label="Community overview"></div>
+ <nav class="mod-tabs" aria-label="Moderation sections">
+  <button type="button" data-tab="reports" aria-pressed="true">🚩 REPORTS</button>
+  <button type="button" data-tab="messages" aria-pressed="false">💬 MESSAGES</button>
+  <button type="button" data-tab="members" aria-pressed="false">🎟 MEMBERS</button>
+  <button type="button" data-tab="audit" aria-pressed="false">📜 ACTION HISTORY</button>
+ </nav>
+ <section id="modReports" class="mod-section" aria-labelledby="modReportsTitle">
+   <h2 id="modReportsTitle">FLAGGED MESSAGES</h2>
+   <p class="members-small">Review what was reported. Remove a message or dismiss the reports after checking them.</p>
+   <div id="modReportsList" class="mod-list"></div>
+ </section>
+ <section id="modMessages" class="mod-section" aria-labelledby="modMessagesTitle" hidden>
+   <h2 id="modMessagesTitle">LATEST CHAT MESSAGES</h2>
+   <p class="members-small">The most recent 100 messages. Removed content remains visible to staff for review.</p>
+   <div id="modMessagesList" class="mod-list"></div>
+ </section>
+ <section id="modMembers" class="mod-section" aria-labelledby="modMembersTitle" hidden>
+   <h2 id="modMembersTitle">MEMBER MANAGEMENT</h2>
+   <form id="memberSearch" class="mod-search">
+    <label for="memberQuery">Find a member by handle or display name</label>
+    <div class="mod-search-row"><input id="memberQuery" type="search" maxlength="50" placeholder="Search members (or leave blank for recent signups)"><button type="submit">SEARCH</button></div>
+   </form>
+   <p class="members-small">Mute durations are 1 hour to 7 days. A ban disables login and ends active sessions. Only administrators can appoint moderators.</p>
+   <div id="modMembersList" class="mod-list"></div>
+ </section>
+ <section id="modAudit" class="mod-section" aria-labelledby="modAuditTitle" hidden>
+   <h2 id="modAuditTitle">RECENT STAFF ACTIONS</h2>
+   <div id="modAuditList" class="mod-list"></div>
+ </section>
+ <div id="modConfirm" class="mod-confirm" hidden role="dialog" aria-modal="true" aria-labelledby="modConfirmTitle">
+  <div class="mod-confirm-box">
+   <h2 id="modConfirmTitle">Confirm moderation action</h2>
+   <p id="modConfirmDetail"></p>
+   <label for="modReason">Internal reason (optional, up to 240 characters)</label>
+   <textarea id="modReason" maxlength="240" rows="3"></textarea>
+   <div class="mod-actions"><button id="modCancel" type="button">CANCEL</button><button id="modApply" type="button">CONFIRM</button></div>
+  </div>
+ </div>
+</div>
+<footer class="members-footer">© 2026 Broken Carousel Productions LLC · Private staff tools</footer>
+</main>
+</body>
+</html>

@@ -102,6 +102,103 @@ export async function onRequest({request,env}){
    return respond({ok:true},200,{"set-cookie":clearCookie});
  }
  const me=await current(request,env);if(!me)return bad("Sign in to enter the Midway chat.",401);
+ const isStaff=me.role==="moderator"||me.role==="admin";
+ const isAdmin=me.role==="admin";
+ if(action.startsWith("mod_")){
+   if(!isStaff)return bad("Moderator access required.",403);
+   if(method==="GET"&&action==="mod_overview"){
+     const [reports,members,active,messages]=await Promise.all([
+       db(env).prepare("SELECT count(*) AS n FROM community_reports r JOIN community_messages m ON m.id=r.message_id WHERE m.is_removed=0").first(),
+       db(env).prepare("SELECT count(*) AS n FROM community_users WHERE is_disabled=0").first(),
+       db(env).prepare("SELECT count(*) AS n FROM community_users WHERE muted_until>datetime('now') AND is_disabled=0").first(),
+       db(env).prepare("SELECT count(*) AS n FROM community_messages WHERE is_removed=0").first()
+     ]);
+     return respond({overview:{reports:reports?.n||0,members:members?.n||0,muted:active?.n||0,messages:messages?.n||0},role:me.role});
+   }
+   if(method==="GET"&&action==="mod_reports"){
+     const rows=await db(env).prepare(`SELECT m.id AS message_id,m.body,m.created_at,m.is_removed,u.handle,u.display_name,u.role AS author_role,u.id AS user_id,
+       count(r.reporter_id) AS reports,max(r.created_at) AS latest_report
+       FROM community_reports r JOIN community_messages m ON m.id=r.message_id
+       JOIN community_users u ON u.id=m.user_id WHERE m.is_removed=0
+       GROUP BY m.id ORDER BY latest_report DESC LIMIT 100`).all();
+     return respond({reports:rows.results||[]});
+   }
+   if(method==="GET"&&action==="mod_messages"){
+     const rows=await db(env).prepare(`SELECT m.id,m.body,m.created_at,m.is_removed,u.id AS user_id,u.display_name,u.handle,u.role AS author_role
+       FROM community_messages m JOIN community_users u ON u.id=m.user_id
+       ORDER BY m.id DESC LIMIT 100`).all();
+     return respond({messages:rows.results||[]});
+   }
+   if(method==="GET"&&action==="mod_users"){
+     const q=String(url.searchParams.get("q")||"").trim().toLowerCase();
+     if(q.length>50)return bad("Search is too long.");
+     const rows=await db(env).prepare(`SELECT id,handle,display_name,role,is_disabled,muted_until,created_at
+       FROM community_users WHERE (?='' OR handle LIKE ? OR display_name LIKE ?) ORDER BY id DESC LIMIT 80`)
+       .bind(q,"%"+q+"%","%"+q+"%").all();
+     return respond({users:rows.results||[]});
+   }
+   if(method==="GET"&&action==="mod_audit"){
+     const rows=await db(env).prepare(`SELECT a.id,a.action,a.target_id,a.note,a.created_at,u.handle AS actor
+       FROM community_moderation_audit a JOIN community_users u ON u.id=a.actor_id
+       ORDER BY a.id DESC LIMIT 80`).all();
+     return respond({events:rows.results||[]});
+   }
+   if(method!=="POST")return bad("Unknown moderation action.",404);
+   const b=await bodyJson(request);
+   const note=String(b.reason||"").trim().slice(0,240);
+   const audit=async(kind,id)=>db(env).prepare(
+     "INSERT INTO community_moderation_audit(actor_id,action,target_id,note) VALUES(?,?,?,?)"
+   ).bind(me.id,kind,id,note).run();
+   const id=Number(b.id);
+   if(!Number.isSafeInteger(id)||id<1)return bad("Select a valid record.");
+   if(action==="mod_remove"||action==="mod_restore"||action==="mod_resolve"){
+     const msg=await db(env).prepare(`SELECT m.id,m.user_id,u.role FROM community_messages m
+       JOIN community_users u ON u.id=m.user_id WHERE m.id=?`).bind(id).first();
+     if(!msg)return bad("Message not found.",404);
+     if(msg.role==="admin"&&!isAdmin)return bad("Moderators cannot change owner messages.",403);
+     if(msg.role==="moderator"&&!isAdmin)return bad("Moderators cannot change other staff messages.",403);
+     if(action==="mod_remove"){
+       await db(env).prepare("UPDATE community_messages SET is_removed=1 WHERE id=?").bind(id).run();
+       await db(env).prepare("DELETE FROM community_reports WHERE message_id=?").bind(id).run();
+     }else if(action==="mod_restore"){
+       if(!isAdmin)return bad("Only administrators can restore deleted messages.",403);
+       await db(env).prepare("UPDATE community_messages SET is_removed=0 WHERE id=?").bind(id).run();
+     }else{
+       await db(env).prepare("DELETE FROM community_reports WHERE message_id=?").bind(id).run();
+     }
+     await audit(action,id);return respond({ok:true});
+   }
+   const target=await db(env).prepare(
+     "SELECT id,handle,role,is_disabled,muted_until FROM community_users WHERE id=?"
+   ).bind(id).first();
+   if(!target)return bad("Member not found.",404);
+   if(target.id===me.id)return bad("You cannot moderate your own account.",403);
+   if(target.role==="admin")return bad("Administrator accounts are protected; manage them directly in Cloudflare.",403);
+   if(!isAdmin&&target.role!=="member")return bad("Only administrators may manage staff.",403);
+   if(action==="mod_mute"){
+     const hours=Number(b.hours);
+     if(![1,6,24,72,168].includes(hours))return bad("Choose a supported mute duration.");
+     await db(env).prepare("UPDATE community_users SET muted_until=datetime('now',?) WHERE id=?")
+       .bind("+"+hours+" hours",id).run();
+   }else if(action==="mod_unmute"){
+     await db(env).prepare("UPDATE community_users SET muted_until=NULL WHERE id=?").bind(id).run();
+   }else if(action==="mod_disable"){
+     await db(env).prepare("UPDATE community_users SET is_disabled=1 WHERE id=?").bind(id).run();
+     await db(env).prepare("DELETE FROM community_sessions WHERE user_id=?").bind(id).run();
+   }else if(action==="mod_enable"){
+     await db(env).prepare("UPDATE community_users SET is_disabled=0 WHERE id=?").bind(id).run();
+   }else if(action==="mod_role"){
+     if(!isAdmin)return bad("Only administrators can appoint moderators.",403);
+     const role=String(b.role||"");
+     if(!["moderator","member"].includes(role))return bad("Only member and moderator roles can be assigned here.");
+     if(target.role==="admin")return bad("An administrator's role cannot be changed in this panel.",403);
+     await db(env).prepare("UPDATE community_users SET role=? WHERE id=?").bind(role,id).run();
+     await db(env).prepare("DELETE FROM community_sessions WHERE user_id=?").bind(id).run();
+   }else return bad("Unknown moderation action.",404);
+   await audit(action+(action==="mod_mute"?"_"+b.hours+"h":action==="mod_role"?"_"+b.role:""),id);
+   return respond({ok:true});
+ }
+
  if(method==="GET"&&action==="messages"){
    const after=Math.max(0,Math.min(2147483647,Number(url.searchParams.get("after")||0)||0));
    const rows=await db(env).prepare(`SELECT m.id,m.body,m.created_at,u.display_name,u.handle,u.role
