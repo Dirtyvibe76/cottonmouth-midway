@@ -1,122 +1,181 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#170909">
-<title>The Funhouse | Cottonmouth Clown's Midway</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090605">
+<title>The Funhouse — Cottonmouth Clown's Midway</title>
 <link rel="stylesheet" href="style.css?v=20261129-living-1">
-<link rel="stylesheet" href="midway-world.css?v=20261129-living-1">
 <style>
-:root{--blood:#a8111b;--gold:#ffc46b;--ink:#0b080b}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body.funhouse-page{background:radial-gradient(ellipse at 50% 10%,#461417,#090608 72%);min-height:100vh;color:#f7e9d3;overflow-x:hidden}
-button{font:inherit}button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:4px}
-.fh-shell{min-height:100vh;position:relative;isolation:isolate}
-.fh-shell:before{content:"";pointer-events:none;position:fixed;inset:0;opacity:.16;background:repeating-linear-gradient(90deg,transparent 0 65px,#bd3327 66px 83px,#000 84px 125px);z-index:-1}
-.fh-top{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:16px clamp(16px,4vw,60px);background:#100a0dd9;border-bottom:2px solid #814022}
-.fh-top a{color:var(--gold);font-weight:bold;text-decoration:none}.fh-top span{font-size:.8rem;letter-spacing:.18em;color:#d7bda1}
-.fh-stage{width:min(1150px,94vw);margin:25px auto 50px;text-align:center}
-.fh-title{margin:8px auto 0;font-size:clamp(2.6rem,7vw,6rem);line-height:1;color:#ffce79;text-shadow:0 4px #560b13,0 0 30px #f21d17;letter-spacing:.05em}
-.fh-subtitle{margin:14px auto 24px;color:#f5ddc0;font-size:clamp(1rem,2vw,1.3rem);max-width:650px}
-.fh-sign{border:6px double #e89942;border-radius:50% 50% 16px 16px/18% 18% 16px 16px;background:linear-gradient(135deg,#3b0a13,#7b1a18 46%,#270913);box-shadow:0 0 0 7px #21110e,0 0 0 9px #b87131,0 14px 60px #000,inset 0 0 40px #140304;padding:14px 20px;position:relative}
-.fh-sign:before{content:"●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●";position:absolute;top:-13px;left:0;right:0;color:#ffd28d;font-size:15px;letter-spacing:clamp(1px,1vw,13px);text-shadow:0 0 12px #ff7300;white-space:nowrap;overflow:hidden}
-.fh-status{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:20px 0}
-.fh-status span{border:1px solid #aa6f37;background:#140c0dcf;padding:7px 12px;color:#ffddaa;font-size:.9rem}
-.fh-room{display:none;animation:fh-arrive .5s ease-out}
-.fh-room.active{display:block}
-@keyframes fh-arrive{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}
-.fh-scene{position:relative;min-height:390px;overflow:hidden;border:10px ridge #754320;box-shadow:0 0 0 4px #1a0b0a,0 15px 50px #000;background:#170e12;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:30px 20px}
-.fh-scene:after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 100px 30px #000b}
-.fh-scene>*{z-index:1}
-.fh-scene h2{font-size:clamp(2rem,4vw,3.2rem);margin:10px 0;color:var(--gold);text-shadow:0 3px 9px #000}
-.fh-scene p{max-width:640px;line-height:1.6;font-size:1.08rem;text-shadow:0 2px 5px #000}
-.fh-btn{background:linear-gradient(#a31b22,#51070f);border:2px solid #eaa55d;border-radius:4px;color:#fff3d9;cursor:pointer;padding:13px 23px;min-height:48px;font-weight:700;box-shadow:0 5px 0 #22050a,0 0 17px #ad0d1e66;transition:filter .15s,transform .15s}
-.fh-btn:hover{filter:brightness(1.35);transform:translateY(-2px)}
-.fh-btn.secondary{background:linear-gradient(#403139,#150d14)}
-.fh-controls{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:23px auto}
-.fh-entry{background:radial-gradient(circle at 50% 40%,#85252b 0,#160407 65%);min-height:510px}
-.fh-face{position:relative;width:220px;height:230px;border-radius:49% 49% 40% 40%;background:linear-gradient(125deg,#c6b8a4,#f2e6cd 35%,#87756b);box-shadow:0 0 0 16px #260d0d,0 0 0 22px #b78546,0 20px 40px #000;margin:16px auto}
-.fh-face:before,.fh-face:after{content:"";position:absolute;top:71px;width:57px;height:34px;background:radial-gradient(circle at center,#aad268 0 12px,#0b0908 13px 19px,#71101b 20px);border-radius:60% 10% 55% 25%;box-shadow:0 0 13px #ce1829}
-.fh-face:before{left:27px;transform:rotate(13deg)}.fh-face:after{right:27px;transform:scaleX(-1) rotate(13deg)}
-.fh-nose{position:absolute;top:116px;left:91px;width:38px;height:30px;background:#211217;border-radius:50%}
-.fh-mouth{position:absolute;bottom:16px;left:28px;width:164px;height:65px;background:#100509;border:10px solid #850916;border-radius:12% 12% 50% 50%;display:flex;align-items:start;justify-content:center;color:#f8ddbd;font-size:30px;letter-spacing:7px}
-.fh-mouth:after{content:"▼ ▼ ▼";position:absolute;bottom:-5px;font-size:21px}
-.fh-mirrors{background:repeating-linear-gradient(115deg,#130c19 0 70px,#5b173c 72px 83px,#0c1325 90px 125px);perspective:650px}
-.fh-mirror-row{display:flex;gap:14px;justify-content:center;width:100%;margin:20px 0;flex-wrap:wrap}
-.fh-mirror{width:clamp(85px,18vw,160px);height:215px;border:10px ridge #bb8644;border-radius:48% 48% 3px 3px;background:linear-gradient(115deg,#143b4b,#bce2de 43%,#261b37 48%,#6d8195 61%,#0b1726);box-shadow:0 0 30px #000;display:grid;place-items:center;cursor:pointer;transform:skewY(var(--skew,0deg))}
-.fh-mirror span{font-size:65px;filter:drop-shadow(2px 5px 3px #050505);transform:scaleX(var(--sx,1)) scaleY(var(--sy,1))}
-.fh-mirror:hover{box-shadow:0 0 30px #fff8;border-color:#ffd58b}
-.fh-tunnel{background:radial-gradient(circle,#170c19 0 9%,#bd683d 10% 13%,#281022 14% 20%,#ba1d28 21% 28%,#110b1b 29% 35%,#d7a157 36% 41%,#561127 42% 51%,#130717 52% 60%,#ad212c 61% 75%,#170a16 76%);min-height:460px}
-.fh-spiral{position:absolute;width:900px;height:900px;border-radius:50%;background:repeating-conic-gradient(from 0deg,#aa1729 0deg 22deg,#e6ac72 22deg 40deg,#160b1c 40deg 55deg);opacity:.45;animation:fh-spin 14s linear infinite}
-.fh-tunnel .fh-rail{width:min(460px,95%);height:260px;border-left:9px solid #f4c888;border-right:9px solid #f4c888;transform:perspective(390px) rotateX(48deg);box-shadow:0 0 22px #000;background:linear-gradient(transparent 85%,#b18e64 85%) center/100% 36px}
-.fh-tunnel h2,.fh-tunnel p{background:#100912c9;padding:7px 16px}
-@keyframes fh-spin{to{transform:rotate(360deg)}}
-.fh-tilt{background:linear-gradient(125deg,#1a0e19,#511c1c);min-height:450px}
-.fh-tilted-floor{position:absolute;inset:15% -10% -30%;transform:rotate(-12deg);border:16px solid #8d5d3f;background:repeating-linear-gradient(90deg,#a75b43 0 65px,#33151a 65px 130px);opacity:.6}
-.fh-tilt .fh-scene-content{transform:rotate(-7deg);padding:20px;background:#130a0bdc;border:2px solid #e4a461}
-.fh-maze{background:repeating-linear-gradient(90deg,#07151c 0 70px,#27566b 75px 82px,#1b0d24 90px 150px);min-height:430px}
-.fh-door-row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:20px}
-.fh-door{width:clamp(95px,22vw,170px);height:210px;background:linear-gradient(90deg,#170e15,#5c1423 48%,#170e15);border:8px ridge #ce914f;border-radius:50% 50% 0 0;cursor:pointer;color:#f7d9ad;font-size:1.2rem;font-weight:bold;position:relative}
-.fh-door:before{content:"";position:absolute;top:50%;right:12px;width:10px;height:10px;background:#ffd58a;border-radius:50%;box-shadow:0 0 10px #f4b04e}
-.fh-door:hover{filter:brightness(1.5)}
-.fh-finale{background:radial-gradient(circle at center,#7b1724,#15070e 70%);min-height:480px}
-.fh-ticket{padding:20px 35px;border:5px dashed #5c1621;background:#e8b779;color:#351012;transform:rotate(-4deg);box-shadow:0 15px 20px #0008}
-.fh-ticket strong{display:block;font-size:clamp(1.4rem,4vw,2.4rem)}
-.fh-note{min-height:25px;color:#ffdc90;font-weight:bold;max-width:700px;margin:12px auto}
-.fh-progress{height:10px;border-radius:20px;background:#2c1516;border:1px solid #805739;overflow:hidden;margin:18px auto;max-width:780px}
-#fhProgressFill{height:100%;width:0;background:linear-gradient(90deg,#b8222b,#ffcd80);transition:width .35s}
-.fh-footer{font-size:.85rem;color:#c9a992;padding:20px;text-align:center}
-@media(max-width:600px){.fh-scene{min-height:460px;padding:25px 12px}.fh-mirror{height:160px}.fh-mirror span{font-size:45px}.fh-top span{display:none}.fh-face{transform:scale(.84);margin:0}.fh-door{height:170px}.fh-door-row{gap:6px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+:root{--amber:#f1af68;--blood:#8c1f17;--smoke:#110b0a}
+*{box-sizing:border-box}html,body{min-height:100%;margin:0;background:#080405;color:#f2dec2;font-family:Georgia,"Times New Roman",serif}
+body{overflow-x:hidden}button,a{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #ffd08f;outline-offset:4px}
+#funhouse{position:relative;min-height:100svh;background:#090507;isolation:isolate}
+.fh-scene{position:absolute;inset:0;min-height:100svh;overflow:hidden;visibility:hidden;opacity:0;pointer-events:none;transition:opacity .95s ease,visibility .95s}
+.fh-scene.is-active{position:relative;visibility:visible;opacity:1;pointer-events:auto}
+.fh-world{position:absolute;inset:0;overflow:hidden;transform:scale(1.035);transition:transform 4s ease}
+.is-active .fh-world{transform:scale(1)}
+.fh-world::after{content:"";position:absolute;inset:0;z-index:12;background:radial-gradient(ellipse at center,transparent 31%,rgba(0,0,0,.32) 72%,rgba(0,0,0,.88) 115%);pointer-events:none}
+.fh-fog{position:absolute;inset:auto -30% -18%;height:48%;z-index:10;opacity:.45;background:radial-gradient(ellipse at center,rgba(195,175,143,.25),transparent 65%);animation:fh-mist 11s ease-in-out infinite alternate;pointer-events:none}
+@keyframes fh-mist{to{transform:translate(12%,3%);opacity:.25}}
+.fh-vignette{position:fixed;inset:0;pointer-events:none;z-index:40;box-shadow:inset 0 0 120px 35px #03020388;background:repeating-linear-gradient(0deg,transparent 0 3px,#0001 4px 5px)}
+.fh-hud{position:fixed;inset:0 0 auto;z-index:55;display:flex;justify-content:space-between;align-items:flex-start;padding:clamp(12px,2.7vw,30px);gap:10px;pointer-events:none}
+.fh-hud>*{pointer-events:auto}
+.fh-back,.fh-sound{display:inline-flex;gap:9px;align-items:center;padding:10px 15px;background:linear-gradient(#25110be9,#0b0706eb);border:1px solid #9b6034;border-radius:3px;text-decoration:none;color:#f9cb8b;box-shadow:0 3px 18px #0009;text-shadow:0 0 8px #7b2b17;font-size:.82rem;letter-spacing:.06em}
+.fh-back:hover,.fh-sound:hover{border-color:#ffc17e;color:white}
+.fh-sound{cursor:pointer}.fh-location{position:fixed;z-index:55;top:12px;left:50%;transform:translateX(-50%);font-size:.7rem;letter-spacing:.24em;color:#ffe0b3;text-shadow:0 2px 9px black;text-align:center;pointer-events:none}
+.fh-caption{position:absolute;z-index:23;bottom:clamp(26px,6vh,74px);left:50%;transform:translateX(-50%);width:min(740px,calc(100% - 28px));background:linear-gradient(90deg,transparent,#090505c7 12% 88%,transparent);padding:18px 22px;text-align:center;pointer-events:none;text-shadow:0 3px 10px black}
+.fh-caption h1,.fh-caption h2{color:#f1af68;font-size:clamp(1.55rem,3.7vw,3.5rem);margin:0 0 8px;letter-spacing:.07em;text-shadow:0 4px 4px #150402,0 0 21px #a52d0a}
+.fh-caption p{font-size:clamp(.88rem,1.55vw,1.18rem);margin:0;line-height:1.45}
+.fh-hotspot{position:absolute;z-index:27;display:flex;justify-content:center;align-items:center;gap:9px;border:1px solid #d99a5f;color:#ffe5b7;background:linear-gradient(120deg,#2e130ce9,#7c2f18ec,#250b08ed);box-shadow:inset 0 0 8px #cf6c1b32,0 0 16px #000,0 0 13px #d85c2344;border-radius:2px;text-shadow:0 2px 4px black;font-weight:700;font-size:clamp(.73rem,1.3vw,1.03rem);letter-spacing:.08em;padding:12px 20px;min-height:46px;transition:transform .2s,box-shadow .2s}
+.fh-hotspot:hover{transform:translateY(-4px);box-shadow:0 0 30px #ef802088,0 3px 16px #000}
+.fh-action{bottom:clamp(172px,20vh,210px);left:50%;transform:translateX(-50%);white-space:nowrap}
+.fh-action:hover{transform:translateX(-50%) translateY(-4px)}
+.fh-tip{position:absolute;z-index:26;top:15%;right:3%;max-width:270px;padding:12px 17px;color:#f5c895;background:#0b0606bd;border-left:3px solid #c46a36;font-size:.85rem;line-height:1.35;opacity:.92}
+.fh-reveal{position:absolute;z-index:30;left:50%;top:18%;transform:translateX(-50%);width:min(490px,calc(100% - 36px));padding:15px 21px;text-align:center;color:#ffe0ba;background:#140507e8;border:1px solid #b65e39;box-shadow:0 6px 25px #000;min-height:54px}
+.fh-reveal[hidden]{display:none}
+.fh-progress{position:fixed;bottom:0;left:0;z-index:60;height:4px;background:linear-gradient(90deg,#8c200f,#f4b46e);width:0;transition:width .6s}
+.fh-status{position:fixed;z-index:55;bottom:13px;left:18px;color:#c6a68a;font-size:.76rem;text-shadow:0 2px 4px black;pointer-events:none}
+/* Exterior: the same night-photography used in the actual Midway. */
+.fh-exterior{background:#160808}
+.fh-exterior:before{content:"";position:absolute;inset:0;background:linear-gradient(#0201023d,#09030448),url("assets/images/websitebackgroundopen.png") center 48%/cover no-repeat;filter:brightness(.78) contrast(1.1) saturate(.88)}
+.fh-exterior:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0009 0%,transparent 18%,transparent 57%,#050203e6 100%);pointer-events:none}
+.fh-marquee{position:absolute;z-index:10;top:18%;left:50%;transform:translateX(-50%) perspective(700px) rotateX(6deg);width:min(520px,74vw);text-align:center;padding:17px 16px 14px;border:8px ridge #8a5128;outline:4px dotted #ffd68c;background:linear-gradient(140deg,#250b0c,#651c15 58%,#1d080a);box-shadow:0 10px 30px #000b,inset 0 0 30px #0d0302;color:#ffc37a;font-size:clamp(1.8rem,5vw,4.3rem);font-weight:bold;letter-spacing:.1em;text-shadow:0 3px #5d0b0a,0 0 14px #ed7d25}
+.fh-facade{position:absolute;z-index:8;top:35%;left:50%;transform:translateX(-50%);height:45%;width:min(650px,83vw);border-top:17px solid #4d1d14;background:repeating-linear-gradient(90deg,#30120f 0 42px,#501e17 44px 48px,#1c0b0b 52px 70px);clip-path:polygon(9% 0,91% 0,100% 100%,0 100%);box-shadow:0 0 55px #000c}
+.fh-mouth-arch{position:absolute;z-index:13;left:50%;top:40%;transform:translateX(-50%);height:43%;width:min(320px,42vw);border-radius:46% 46% 6% 6%;background:radial-gradient(ellipse at 50% 70%,#060203 4%,#1c0808 45%,#590a13 63%,#be5740 74%,#240a0a 80%);border:13px ridge #6a2917;box-shadow:0 0 0 13px #210a08,0 0 0 17px #b7703b,0 0 50px #ed5c1c66,inset 0 0 35px #000}
+.fh-arch-teeth{position:absolute;inset:0 0 auto;height:15%;display:flex;justify-content:space-around;background:repeating-linear-gradient(90deg,transparent 0 21px,#ead2ae 23px 32px,transparent 35px 50px);clip-path:polygon(0 0,100% 0,95% 70%,88% 100%,81% 60%,74% 95%,65% 60%,56% 100%,47% 67%,37% 90%,28% 63%,19% 95%,9% 65%,0 92%);opacity:.9}
+.fh-arch-eyes{position:absolute;top:-22%;left:0;right:0;display:flex;justify-content:space-evenly}
+.fh-arch-eyes i{display:block;width:20%;height:28px;background:radial-gradient(ellipse,#ddbb61 0 22%,#331a11 27% 48%,#a32716 52%,transparent 76%);box-shadow:0 0 23px #e92b16;border-radius:50%}
+.fh-exterior .fh-hotspot{top:60%;left:50%;bottom:auto;transform:translateX(-50%);white-space:nowrap}
+.fh-exterior .fh-hotspot:hover{transform:translateX(-50%) translateY(-4px)}
+/* Three dimensional stage architecture shared by interior rooms */
+.fh-interior{background:radial-gradient(ellipse at 50% 42%,#421d14,#0c0708 76%)}
+.fh-hall{position:absolute;inset:0;perspective:720px;overflow:hidden}
+.fh-ceiling{position:absolute;left:6%;right:6%;top:-2%;height:51%;clip-path:polygon(0 0,100% 0,65% 100%,35% 100%);background:repeating-linear-gradient(0deg,#25120f 0 25px,#5b2619 26px 29px,#12090a 33px 44px);filter:brightness(.8)}
+.fh-floor{position:absolute;left:-5%;right:-5%;bottom:-10%;height:64%;clip-path:polygon(38% 0,62% 0,100% 100%,0 100%);background:repeating-linear-gradient(90deg,#351b13 0 60px,#5b2920 61px 65px,#1b1010 66px 126px),repeating-linear-gradient(0deg,#fff1 0 8px,#0004 8px 16px);box-shadow:inset 0 0 50px #000}
+.fh-left-wall,.fh-right-wall{position:absolute;top:0;bottom:0;width:50%;background:repeating-linear-gradient(90deg,#391a14 0 38px,#6d3522 39px 41px,#2b100e 44px 90px);box-shadow:inset 0 0 50px #000}
+.fh-left-wall{left:0;clip-path:polygon(0 0,100% 35%,100% 59%,0 100%)}
+.fh-right-wall{right:0;clip-path:polygon(0 35%,100% 0,100% 100%,0 59%)}
+.fh-back-wall{position:absolute;left:37%;right:37%;top:36%;bottom:40%;background:linear-gradient(#2b0e0c,#070507);border:5px ridge #ad6537;box-shadow:0 0 30px #e16a2480}
+.fh-bulbs{position:absolute;inset:0;pointer-events:none}
+.fh-bulbs:before,.fh-bulbs:after{content:"";position:absolute;top:9%;bottom:5%;width:16%;background:repeating-radial-gradient(circle at 30% 20%,#ffbc69 0 3px,#6f250e 4px 5px,transparent 7px 50px);filter:drop-shadow(0 0 8px #f89a45)}
+.fh-bulbs:before{left:15%;transform:perspective(200px) rotateY(35deg)}.fh-bulbs:after{right:15%;transform:perspective(200px) rotateY(-35deg)}
+.fh-hall-light{position:absolute;left:50%;top:7%;transform:translateX(-50%);width:210px;height:230px;background:radial-gradient(ellipse,#f8ad4970,transparent 70%);pointer-events:none}
+.fh-mirror-chamber{background:radial-gradient(ellipse at center,#17313a,#09090d 72%)}
+.fh-mirror-chamber .fh-left-wall,.fh-mirror-chamber .fh-right-wall{background:repeating-linear-gradient(90deg,#15121b 0 42px,#956934 43px 49px,#0f1b24 50px 95px)}
+.fh-mirror{position:absolute;z-index:14;top:27%;height:39%;width:15%;border:9px ridge #aa763c;background:linear-gradient(120deg,#0c1824 5%,#5e8697 28%,#100c1a 36%,#789da4 60%,#1d2839 85%);box-shadow:0 0 16px #020304,0 0 22px #b17a4755;cursor:pointer;transition:filter .2s,transform .2s;border-radius:45% 45% 1% 1%}
+.fh-mirror:before{content:"";position:absolute;inset:5%;opacity:.5;background:linear-gradient(120deg,transparent 28%,#e7f1ee8c 34%,transparent 37% 52%,#a5d7db60 55%,transparent 60%)}
+.fh-mirror:after{content:"";position:absolute;top:25%;left:32%;width:35%;height:44%;background:radial-gradient(ellipse,#cbbaa3 0 37%,#411e20 40%,transparent 60%);filter:blur(3px);opacity:.55;transform:scaleX(var(--sx,1))}
+.fh-mirror:hover{filter:brightness(1.5);transform:scale(1.04)}
+.fh-mirror.one{left:18%;transform:perspective(400px) rotateY(31deg);--sx:1.8}
+.fh-mirror.two{left:42.5%;top:25%;height:44%;--sx:.6}
+.fh-mirror.three{right:18%;transform:perspective(400px) rotateY(-31deg);--sx:-1}
+.fh-mirror.one:hover{transform:perspective(400px) rotateY(31deg) scale(1.04)}
+.fh-mirror.three:hover{transform:perspective(400px) rotateY(-31deg) scale(1.04)}
+.fh-tunnel-chamber{background:#0b060b}
+.fh-cylinder{position:absolute;left:50%;top:48%;width:min(95vw,1150px);height:min(95vw,1150px);transform:translate(-50%,-50%);border-radius:50%;background:repeating-conic-gradient(from 0deg,#160b12 0deg 17deg,#b22b25 17deg 33deg,#e99c51 33deg 43deg,#180b16 43deg 60deg);box-shadow:inset 0 0 110px 65px #000;animation:fh-roll 24s linear infinite;opacity:.83}
+.fh-cylinder:after{content:"";position:absolute;inset:24%;border-radius:50%;background:radial-gradient(circle,#060305 0 25%,#25111a 33%,#bb5425 35%,#09040a 49%,#000 62%);box-shadow:0 0 45px #000}
+@keyframes fh-roll{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.fh-bridge{position:absolute;z-index:11;left:50%;bottom:-10%;width:50%;height:57%;transform:translateX(-50%);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);background:repeating-linear-gradient(0deg,#8d4a28 0 16px,#22140e 17px 24px);box-shadow:0 0 15px #000}
+.fh-rails{position:absolute;z-index:13;left:18%;right:18%;bottom:0;height:40%;border-left:9px solid #a87545;border-right:9px solid #a87545;transform:perspective(500px) rotateX(44deg);box-shadow:0 0 12px #f8ae4b33}
+.fh-tilt-chamber .fh-hall{transform:rotate(-9deg) scale(1.22);transform-origin:50% 55%;transition:transform 1s ease}
+.fh-tilt-chamber.levelled .fh-hall{transform:rotate(10deg) scale(1.22)}
+.fh-tilt-chamber .fh-floor{background:repeating-linear-gradient(90deg,#6a3227 0 50px,#2b120f 51px 90px);opacity:.9}
+.fh-maze-chamber{background:radial-gradient(circle at center,#292323,#050405 74%)}
+.fh-door{position:absolute;z-index:18;top:28%;height:51%;width:24%;border:12px ridge #a7653d;background:repeating-linear-gradient(90deg,#200b0b 0 22px,#5a221c 24px 38px,#160a0b 40px 50px);border-radius:43% 43% 0 0;box-shadow:0 0 32px #000,inset 0 0 30px #020101;cursor:pointer;transition:filter .2s,transform .2s;color:#edc28d;text-shadow:0 2px 6px black;font-weight:bold;font-size:clamp(.9rem,2.5vw,1.4rem);letter-spacing:.14em;padding-top:22%}
+.fh-door:after{content:"";position:absolute;top:59%;right:12%;width:11px;height:11px;border-radius:50%;background:#e9ac64;box-shadow:0 0 9px #f8aa46}
+.fh-door:hover{filter:brightness(1.35);transform:translateY(-4px)}
+.fh-door.left{left:8%}.fh-door.middle{left:38%}.fh-door.right{right:8%}
+.fh-exit-chamber{background:radial-gradient(circle at center,#4f2117,#090507 67%)}
+.fh-exit-arch{position:absolute;top:16%;left:50%;transform:translateX(-50%);width:min(520px,75%);height:70%;border-radius:50% 50% 0 0;border:20px ridge #9c582e;background:radial-gradient(ellipse at 50% 60%,#c67e4633,#080406 67%),url("assets/images/websitebackgroundopen.png") center/cover;box-shadow:0 0 60px #b63e18b0,inset 0 0 60px #000}
+.fh-exit-letter{position:absolute;top:21%;left:50%;transform:translateX(-50%);z-index:18;color:#ffd39a;text-shadow:0 0 18px #ec6c19,0 2px #000;font-size:clamp(2.2rem,6vw,5.5rem);font-weight:bold;letter-spacing:.15em}
+.fh-scene[data-scene="5"] .fh-action{bottom:24%}
+@media(max-width:700px){
+.fh-location{top:66px;left:50%;width:70%;font-size:.58rem}
+.fh-tip{top:13%;right:8px;left:8px;max-width:none;text-align:center;font-size:.73rem;padding:7px}
+.fh-caption{bottom:14px;padding:12px 15px}
+.fh-caption h1,.fh-caption h2{font-size:1.4rem}.fh-caption p{font-size:.85rem}
+.fh-action{bottom:125px;padding:11px 14px}
+.fh-marquee{top:23%}.fh-facade{top:39%;height:39%}.fh-mouth-arch{top:45%;height:36%;width:48%}
+.fh-exterior .fh-hotspot{top:62%}
+.fh-mirror{top:35%;height:28%;width:20%;border-width:6px}
+.fh-mirror.one{left:10%}.fh-mirror.two{left:40%;top:33%;height:32%}.fh-mirror.three{right:10%}
+.fh-door{top:35%;height:36%;border-width:7px;padding-top:15%}
+.fh-door.left{left:4%}.fh-door.middle{left:38%}.fh-door.right{right:4%}
+.fh-cylinder{width:130vw;height:130vw;top:44%}
+.fh-hud{padding:10px}.fh-back,.fh-sound{font-size:.7rem;padding:9px}
+}
+@media(prefers-reduced-motion:reduce){.fh-scene,.fh-world,.fh-hotspot,.fh-hall,.fh-progress{transition:none!important}.fh-fog,.fh-cylinder{animation:none!important}}
 </style>
 </head>
-<body class="funhouse-page">
-<div class="projector"></div>
-<div class="fh-shell">
-<header class="fh-top"><a href="index.html">← BACK TO THE MIDWAY</a><span>COTTONMOUTH CLOWN'S MIDWAY · ATTRACTION 02</span><button class="fh-btn secondary" type="button" id="fhSound" aria-pressed="false">🔇 SOUND OFF</button></header>
-<main class="fh-stage">
-<div class="fh-sign"><h1 class="fh-title">THE FUNHOUSE</h1><p class="fh-subtitle">A walk-through attraction. The walls move, the floor lies, and the mirrors remember.</p></div>
-<div class="fh-status"><span id="fhLocation">🎟 THE ENTRANCE</span><span id="fhCounter">ROOM 0 OF 5</span><span id="fhVisits">REFLECTIONS: 0</span></div>
-<div class="fh-progress" aria-label="Funhouse progress"><div id="fhProgressFill"></div></div>
-<section class="fh-room active" data-room="0" aria-label="Funhouse entrance">
-<div class="fh-scene fh-entry"><div class="fh-face" aria-hidden="true"><div class="fh-nose"></div><div class="fh-mouth">▲ ▲ ▲</div></div><h2>STEP INSIDE.</h2><p>Through the clown's mouth, past the velvet ropes. No straight lines beyond this point.</p></div>
-<div class="fh-controls"><button class="fh-btn" data-go="1">ENTER THROUGH THE MOUTH →</button></div>
+<body>
+<div id="funhouse">
+<div class="fh-vignette"></div>
+<header class="fh-hud">
+<a class="fh-back" href="index.html">← BACK TO THE MIDWAY</a>
+<button type="button" id="sound" class="fh-sound" aria-pressed="false">SOUND: OFF</button>
+</header>
+<div class="fh-location" id="location" aria-live="polite">ATTRACTION 02 · THE FUNHOUSE</div>
+<div id="progress" class="fh-progress"></div><div class="fh-status" id="status">THE DOORS ARE OPEN · 0 / 5</div>
+<main>
+<section class="fh-scene is-active" data-scene="0" aria-label="Funhouse exterior" aria-hidden="false">
+<div class="fh-world fh-exterior"><div class="fh-facade"></div><div class="fh-marquee">FUNHOUSE</div><div class="fh-mouth-arch" aria-hidden="true"><div class="fh-arch-teeth"></div><div class="fh-arch-eyes"><i></i><i></i></div></div><div class="fh-fog"></div></div>
+<button class="fh-hotspot" style="top:63%;left:50%;transform:translateX(-50%)" data-next="1">ENTER THE FUNHOUSE →</button>
+<div class="fh-caption"><h1>THE FUNHOUSE</h1><p>Step through the mouth. The Midway looks different from the inside.</p></div>
 </section>
-<section class="fh-room" data-room="1" aria-label="Hall of distorted mirrors">
-<div class="fh-scene fh-mirrors"><h2>THE HALL OF MIRRORS</h2><p>Tap a reflection. Some of them don't belong to you.</p><div class="fh-mirror-row"><button class="fh-mirror" style="--sx:1.6;--sy:.8;--skew:-4deg" data-mirror="That one looks like you. On a bad night." aria-label="Wide reflection"><span>🎩</span></button><button class="fh-mirror" style="--sx:.5;--sy:1.4" data-mirror="The reflection blinked after you did." aria-label="Tall reflection"><span>🤡</span></button><button class="fh-mirror" style="--sx:-1;--sy:1;--skew:5deg" data-mirror="You turned away. It didn't." aria-label="Backward reflection"><span>👁️</span></button></div></div>
-<p class="fh-note" id="fhMirrorNote" aria-live="polite"></p><div class="fh-controls"><button class="fh-btn secondary" data-go="0">← ENTRANCE</button><button class="fh-btn" data-go="2">FIND THE SPINNING TUNNEL →</button></div>
+<section class="fh-scene" data-scene="1" aria-label="Hall of Mirrors" aria-hidden="true">
+<div class="fh-world fh-interior fh-mirror-chamber">
+<div class="fh-hall"><div class="fh-ceiling"></div><div class="fh-left-wall"></div><div class="fh-right-wall"></div><div class="fh-floor"></div><div class="fh-back-wall"></div><div class="fh-bulbs"></div><div class="fh-hall-light"></div></div>
+<button class="fh-mirror one" aria-label="Look into the left warped mirror" data-message="It smiles a moment after you do."></button>
+<button class="fh-mirror two" aria-label="Look into the center warped mirror" data-message="The paint on your reflection doesn't wash off."></button>
+<button class="fh-mirror three" aria-label="Look into the right warped mirror" data-message="You turned around. It didn't."></button><div class="fh-fog"></div>
+</div><div class="fh-tip">TOUCH THE MIRRORS. ONE OF THEM IS WATCHING.</div>
+<div class="fh-reveal" id="mirror-message" hidden aria-live="polite"></div>
+<button class="fh-hotspot fh-action" data-next="2">FOLLOW THE LIGHTS →</button>
+<div class="fh-caption"><h2>THE HALL OF MIRRORS</h2><p>The reflections are warped. What you see isn't always what you brought in.</p></div>
 </section>
-<section class="fh-room" data-room="2" aria-label="Spinning vortex tunnel">
-<div class="fh-scene fh-tunnel"><div class="fh-spiral" aria-hidden="true"></div><h2>THE VORTEX TUNNEL</h2><div class="fh-rail" aria-hidden="true"></div><p>The bridge is perfectly still. Your eyes disagree.</p></div>
-<div class="fh-controls"><button class="fh-btn secondary" data-go="1">← MIRRORS</button><button class="fh-btn" data-go="3">KEEP YOUR BALANCE →</button></div>
+<section class="fh-scene" data-scene="2" aria-label="Spinning vortex tunnel" aria-hidden="true">
+<div class="fh-world fh-tunnel-chamber"><div class="fh-cylinder"></div><div class="fh-bridge"></div><div class="fh-rails"></div><div class="fh-fog"></div></div>
+<button class="fh-hotspot fh-action" data-next="3">CROSS THE BRIDGE →</button>
+<div class="fh-caption"><h2>THE VORTEX</h2><p>The bridge stays still. Everything around it turns.</p></div>
 </section>
-<section class="fh-room" data-room="3" aria-label="Tilted room">
-<div class="fh-scene fh-tilt"><div class="fh-tilted-floor" aria-hidden="true"></div><div class="fh-scene-content"><h2>THE TILTED ROOM</h2><p>Is the floor crooked, or is the whole world leaning?</p><button class="fh-btn secondary" id="fhLevel" type="button">TRY TO STRAIGHTEN THE ROOM</button><p class="fh-note" id="fhLevelNote" aria-live="polite"></p></div></div>
-<div class="fh-controls"><button class="fh-btn secondary" data-go="2">← VORTEX</button><button class="fh-btn" data-go="4">STUMBLE INTO THE MAZE →</button></div>
+<section class="fh-scene" data-scene="3" aria-label="Tilted room" aria-hidden="true">
+<div class="fh-world fh-interior fh-tilt-chamber" id="tilt-room">
+<div class="fh-hall"><div class="fh-ceiling"></div><div class="fh-left-wall"></div><div class="fh-right-wall"></div><div class="fh-floor"></div><div class="fh-back-wall"></div><div class="fh-bulbs"></div></div><div class="fh-fog"></div></div>
+<button class="fh-hotspot" style="top:32%;left:50%;transform:translateX(-50%)" id="level">LEVEL THE ROOM</button>
+<div id="tilt-message" class="fh-reveal" hidden aria-live="polite"></div>
+<button class="fh-hotspot fh-action" data-next="4">FIND THE NEXT HALLWAY →</button>
+<div class="fh-caption"><h2>THE CROOKED ROOM</h2><p>The walls lean in. The floor feels wrong. Trust your feet, not your eyes.</p></div>
 </section>
-<section class="fh-room" data-room="4" aria-label="Three door maze">
-<div class="fh-scene fh-maze"><h2>THREE DOORS. ONE EXIT.</h2><p>Pick carefully. The house doesn't always let you leave.</p><div class="fh-door-row"><button class="fh-door" data-door="wrong">DOOR I</button><button class="fh-door" data-door="right">DOOR II</button><button class="fh-door" data-door="wrong">DOOR III</button></div></div>
-<p class="fh-note" id="fhDoorNote" aria-live="polite"></p><div class="fh-controls"><button class="fh-btn secondary" data-go="3">← TILTED ROOM</button></div>
+<section class="fh-scene" data-scene="4" aria-label="Three-door maze" aria-hidden="true">
+<div class="fh-world fh-maze-chamber"><div class="fh-hall"><div class="fh-ceiling"></div><div class="fh-left-wall"></div><div class="fh-right-wall"></div><div class="fh-floor"></div><div class="fh-bulbs"></div></div>
+<button class="fh-door left" data-door="wrong">DOOR I</button><button class="fh-door middle" data-door="right">DOOR II</button><button class="fh-door right" data-door="wrong">DOOR III</button><div class="fh-fog"></div></div>
+<div id="door-message" class="fh-reveal" hidden aria-live="polite"></div>
+<div class="fh-caption"><h2>THE THREE DOORS</h2><p>One leads out. Two lead somewhere they'd rather not explain.</p></div>
 </section>
-<section class="fh-room" data-room="5" aria-label="Funhouse exit">
-<div class="fh-scene fh-finale"><div class="fh-ticket"><span>ADMIT ONE · NO REFUNDS</span><strong>YOU SURVIVED.</strong><small>COTTONMOUTH'S FUNHOUSE</small></div><h2>THE EXIT... MAYBE.</h2><p>Heh heh heh. Look at you. Still wearing the same face you came in with?</p></div>
-<div class="fh-controls"><button class="fh-btn" id="fhAgain">TAKE ANOTHER RIDE ↻</button><a class="fh-btn secondary" href="index.html">RETURN TO THE MIDWAY →</a></div>
+<section class="fh-scene" data-scene="5" aria-label="Funhouse exit" aria-hidden="true">
+<div class="fh-world fh-exit-chamber"><div class="fh-exit-arch"></div><div class="fh-exit-letter">EXIT</div><div class="fh-fog"></div></div>
+<a class="fh-hotspot fh-action" href="index.html">RETURN TO THE MIDWAY →</a>
+<button class="fh-hotspot" style="position:absolute;bottom:15%;left:50%;transform:translateX(-50%)" id="again">ANOTHER RIDE</button>
+<div class="fh-caption"><h2>YOU MADE IT OUT.</h2><p>Heh heh heh… You sure that's your reflection following you?</p></div>
 </section>
-</main><footer class="fh-footer">A fictional, interactive haunted carnival attraction · No flashing strobe effects · Sound is optional</footer>
+</main>
 </div>
-<script src="midway-world.js?v=20261129-living-1" defer></script>
 <script>
-(()=>{'use strict';
-const rooms=[...document.querySelectorAll('.fh-room')], labels=['THE ENTRANCE','HALL OF MIRRORS','VORTEX TUNNEL','TILTED ROOM','THE LAST THREE DOORS','THE EXIT'];
-let current=0,reflections=0,sound=false,ctx;
-function tone(freq=150,duration=.12){if(!sound)return;try{ctx??=new(window.AudioContext||window.webkitAudioContext)();const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type='sine';osc.frequency.value=freq;gain.gain.setValueAtTime(.035,ctx.currentTime);gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+duration);osc.connect(gain).connect(ctx.destination);osc.start();osc.stop(ctx.currentTime+duration)}catch(_){}}
-function go(n){if(!Number.isInteger(n)||n<0||n>=rooms.length)return;current=n;rooms.forEach((room,i)=>{room.classList.toggle('active',i===n);room.setAttribute('aria-hidden',String(i!==n))});document.querySelector('#fhLocation').textContent='🎟 '+labels[n];document.querySelector('#fhCounter').textContent='ROOM '+n+' OF 5';document.querySelector('#fhProgressFill').style.width=(n/5*100)+'%';tone(n===5?450:180+n*35,.16);document.querySelector('.fh-title').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});if(n===5){try{localStorage.setItem('cottonmouth_funhouse_completed','1')}catch(_){}}}
-document.querySelectorAll('[data-go]').forEach(btn=>btn.addEventListener('click',()=>go(Number(btn.dataset.go))));
-document.querySelectorAll('[data-mirror]').forEach(btn=>btn.addEventListener('click',()=>{reflections++;document.querySelector('#fhMirrorNote').textContent=btn.dataset.mirror;document.querySelector('#fhVisits').textContent='REFLECTIONS: '+reflections;tone(220+reflections*27,.22)}));
-document.querySelectorAll('[data-door]').forEach(btn=>btn.addEventListener('click',()=>{if(btn.dataset.door==='right'){go(5)}else{document.querySelector('#fhDoorNote').textContent=['A hallway loops right back around. Try again.','A voice whispers: “Wrong way, friend.”','That door opens onto a brick wall. Funny.'][Math.floor(Math.random()*3)];tone(90,.25)}}));
-document.querySelector('#fhLevel').addEventListener('click',()=>{document.querySelector('#fhLevelNote').textContent='The room tilts the other way. Nice try.';const floor=document.querySelector('.fh-tilted-floor');floor.style.transform=floor.style.transform==='rotate(12deg)'?'rotate(-12deg)':'rotate(12deg)';tone(115,.3)});
-document.querySelector('#fhAgain').addEventListener('click',()=>{document.querySelector('#fhDoorNote').textContent='';go(0)});
-document.querySelector('#fhSound').addEventListener('click',e=>{sound=!sound;e.currentTarget.setAttribute('aria-pressed',String(sound));e.currentTarget.textContent=sound?'🔊 SOUND ON':'🔇 SOUND OFF';tone(440,.15)});
+(function(){
+'use strict';
+const scenes=[...document.querySelectorAll('.fh-scene')],location=document.getElementById('location'),progress=document.getElementById('progress'),status=document.getElementById('status');
+const labels=['THE GATES','HALL OF MIRRORS','THE VORTEX','THE CROOKED ROOM','THE THREE DOORS','THE EXIT'];
+let current=0,sound=false,audio;
+function note(freq=130,dur=.14){if(!sound)return;try{audio??=new(window.AudioContext||window.webkitAudioContext)();const oscillator=audio.createOscillator(),vol=audio.createGain();oscillator.type='sine';oscillator.frequency.value=freq;vol.gain.setValueAtTime(.025,audio.currentTime);vol.gain.exponentialRampToValueAtTime(.001,audio.currentTime+dur);oscillator.connect(vol).connect(audio.destination);oscillator.start();oscillator.stop(audio.currentTime+dur)}catch(e){}}
+function switchTo(n){if(!Number.isInteger(n)||n<0||n>=scenes.length)return;scenes.forEach((s,i)=>{s.classList.toggle('is-active',i===n);s.setAttribute('aria-hidden',String(i!==n));s.querySelectorAll('button,a').forEach(el=>{if(i===n)el.removeAttribute('tabindex');else el.setAttribute('tabindex','-1')})});current=n;location.textContent='ATTRACTION 02 · '+labels[n];progress.style.width=(n/5*100)+'%';status.textContent='THE FUNHOUSE · '+n+' / 5';document.getElementById('mirror-message').hidden=true;document.getElementById('door-message').hidden=true;document.getElementById('tilt-message').hidden=true;window.scrollTo({top:0,behavior:'instant'});note(n===5?460:165+n*35,.2);if(n===5){try{localStorage.setItem('cottonmouth_funhouse_completed','1')}catch(e){}}}
+document.querySelectorAll('[data-next]').forEach(btn=>btn.addEventListener('click',()=>switchTo(Number(btn.dataset.next))));
+document.querySelectorAll('[data-message]').forEach(btn=>btn.addEventListener('click',()=>{const el=document.getElementById('mirror-message');el.textContent=btn.dataset.message;el.hidden=false;note(280,.29)}));
+document.querySelectorAll('[data-door]').forEach(btn=>btn.addEventListener('click',()=>{if(btn.dataset.door==='right'){switchTo(5)}else{const el=document.getElementById('door-message');el.textContent=['That passage circles right back to you.','A whisper comes from behind the door: “Not this way.”','A brick wall. Someone is laughing on the other side.'][Math.floor(Math.random()*3)];el.hidden=false;note(83,.32)}}));
+document.getElementById('level').addEventListener('click',()=>{document.getElementById('tilt-room').classList.toggle('levelled');const el=document.getElementById('tilt-message');el.textContent='The whole room tilts the other way. Of course it does.';el.hidden=false;note(99,.3)});
+document.getElementById('again').addEventListener('click',()=>switchTo(0));
+document.getElementById('sound').addEventListener('click',e=>{sound=!sound;e.currentTarget.textContent='SOUND: '+(sound?'ON':'OFF');e.currentTarget.setAttribute('aria-pressed',String(sound));note(380)});
+switchTo(0);
 })();
 </script>
-</body></html>
+</body>
+</html>
