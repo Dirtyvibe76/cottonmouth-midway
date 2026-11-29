@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Cottonmouth Clown - The Midway</title>
-<link rel="stylesheet" href="style.css?v=20261129-members-1">
+<link rel="stylesheet" href="style.css?v=20261129-living-1">
 </head>
 
 <body>
@@ -83,10 +83,29 @@
           <a href="members.html">🎟 Members & Chat</a>
         </nav>
         <a class="midway-members-link" href="members.html">🎟 JOIN THE MIDWAY FAMILY · CHAT</a>
+        <div class="midway-world-controls" aria-label="Midway discoveries">
+          <button type="button" id="midwayTicketToggle" aria-expanded="false" aria-controls="midwayTicketPanel">🎟 TICKETS <span id="midwayTicketCount">0</span></button>
+          <button type="button" id="midwayMoon" title="The moon seems to be watching…" aria-label="Look at the strange moon">🌙</button>
+          <button type="button" id="midwayGary" title="A tent nobody talks about" aria-label="Investigate the forbidden tent">🔔</button>
+        </div>
+        <section class="midway-greeting" id="midwayGreetingBox" aria-label="Cottonmouth greets you">
+          <strong>🎩 COTTONMOUTH SAYS</strong>
+          <p id="midwayGreeting" aria-live="polite"></p>
+          <div><button id="midwaySpeak" type="button" title="Read aloud using your device voice">🔊 HEAR IT</button><button type="button" id="midwayGreetingClose">CLOSE</button></div>
+        </section>
+        <section class="midway-ticket-panel" id="midwayTicketPanel" hidden aria-label="Midway tickets and discoveries">
+          <div class="midway-ticket-title"><h2>🎟 YOUR MIDWAY PASSPORT</h2><button id="midwayTicketClose" aria-label="Close ticket passport" type="button">×</button></div>
+          <p>Discover secrets and explore tents to earn fictional, non-redeemable tickets. Sign in as a member to sync your discoveries across devices.</p>
+          <ul id="midwayBadgeList"></ul>
+        </section>
+        <div id="midwaySecretDialog" class="midway-secret-dialog" role="dialog" aria-modal="true" aria-label="The forbidden tent" hidden>
+          <div class="midway-secret-card"><h2>THE TENT ON THE LEFT</h2><p id="midwaySecretText"></p><button type="button" id="midwaySecretClose">I SAW NOTHING</button></div>
+        </div>
     </div>
 
 </div>
 
-<script src="script.js?v=20261127-midway-consistent-2" defer></script>
+<script src="script.js?v=20261129-living-1" defer></script>
+<script src="midway-world.js?v=20261129-living-1" defer></script>
 </body>
 </html>
