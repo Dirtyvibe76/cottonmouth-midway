@@ -30,3 +30,8 @@
 .song-comments-form textarea:focus-visible,.song-comments-actions button:focus-visible,.song-comments-more:focus-visible{outline:3px solid #ffd896;outline-offset:2px}
 .song-comments [hidden]{display:none!important}
 @media(max-width:650px){.song-comments{padding:16px}.song-comment{padding:13px}.song-comments-actions button{width:100%}}
+
+/* Direct discussion shortcut on each ready track */
+.jukebox-track .track-discuss{flex:none;background:#4b1c1c;color:#ffdfa9;border:1px solid #a56643;border-radius:5px;padding:8px 10px;min-height:36px;font:bold .83rem Georgia,serif;cursor:pointer}
+.jukebox-track .track-discuss:hover,.jukebox-track .track-discuss:focus-visible{background:#963e21;outline:2px solid #ffce8f}
+@media(max-width:800px){.jukebox-track .track-discuss{margin:0 0 8px 5px}.jukebox-track .track-album{padding-bottom:5px}}
