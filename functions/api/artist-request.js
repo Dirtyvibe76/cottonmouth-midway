@@ -25,8 +25,8 @@ const video=value=>{
   }catch{return null}
 };
 const ready=async env=>{
-  if(!env.ARTIST_REQUESTS_DB || !env.RATE_LIMIT_SECRET)return false;
-  try{await env.ARTIST_REQUESTS_DB.prepare("SELECT id FROM artist_requests LIMIT 1").first();return true}
+  if(!env.ARTIST_REQUESTS_DB || !env.RATE_LIMIT_SECRET || !env.EMAIL || !env.BIGTOP_NOTIFY_TO || !env.BIGTOP_NOTIFY_FROM)return false;
+  try{await env.ARTIST_REQUESTS_DB.prepare("SELECT id, notification_status FROM artist_requests LIMIT 1").first();return true}
   catch{return false}
 };
 export async function onRequestGet({env}){
@@ -71,9 +71,48 @@ export async function onRequestPost({request,env}){
       "SELECT count(*) AS count FROM artist_requests WHERE rate_key=? AND created_at>=datetime('now','-1 hour')"
     ).bind(rateKey).first();
     if((prior?.count||0)>=3)return json({error:"Too many requests from this connection. Please try again later."},429);
-    await env.ARTIST_REQUESTS_DB.prepare(
-      "INSERT INTO artist_requests (artist_name, channel_url, videos_json, description, contact_email, rate_key, status) VALUES (?,?,?,?,?,?,'pending')"
+    const saved=await env.ARTIST_REQUESTS_DB.prepare(
+      "INSERT INTO artist_requests (artist_name, channel_url, videos_json, description, contact_email, rate_key, status, notification_status) VALUES (?,?,?,?,?,?,'pending','pending')"
     ).bind(name,source,JSON.stringify([...new Set(tracks)]),description,email||null,rateKey).run();
+    const requestId=saved.meta?.last_row_id;
+    // Alert the site owner after storage succeeds. Never expose the destination
+    // address to visitors or auto-publish their submissions.
+    const notice=[
+      "New Big Top guest artist application",
+      "",
+      "Request ID: "+requestId,
+      "Artist: "+name,
+      "YouTube channel: "+source,
+      "Videos:",
+      ...tracks.map((v,i)=>(i+1)+". "+v),
+      "",
+      "About the artist:",
+      description||"(Not supplied)",
+      "",
+      "Reply email (optional): "+(email||"(Not supplied)"),
+      "",
+      "Review status: PENDING",
+      "Review privately in the Cloudflare D1 artist_requests table.",
+      "Do not feature an artist before you approve their submission."
+    ].join("\n");
+    let notificationStatus="sent";
+    try{
+      await env.EMAIL.send({
+        to:env.BIGTOP_NOTIFY_TO,
+        from:env.BIGTOP_NOTIFY_FROM,
+        subject:"[Midway Big Top] New artist request: "+name,
+        text:notice
+      });
+    }catch(e){
+      notificationStatus="failed";
+      console.error("Big Top email notification failed for request",requestId,e?.code||"send_error");
+    }
+    try{
+      await env.ARTIST_REQUESTS_DB.prepare(
+        "UPDATE artist_requests SET notification_status=? WHERE id=?"
+      ).bind(notificationStatus,requestId).run();
+    }catch(e){console.error("Could not update notification status",requestId);}
+    // An email outage cannot erase a valid application already saved in D1.
     return json({ok:true,message:"Your request has reached the Big Top. Cottonmouth will review it before any music is featured."},201);
   }catch{
     return json({error:"The request could not be saved. Please try again later."},503);
