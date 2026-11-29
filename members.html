@@ -7,9 +7,9 @@
 <meta name="description" content="Join the Midway family. Sign up for an account and chat with other Cottonmouth Clown fans.">
 <title>Midway Members & Chat | Cottonmouth Clown</title>
 <link rel="stylesheet" href="style.css?v=20261129">
-<link rel="stylesheet" href="members.css?v=20261129-1">
+<link rel="stylesheet" href="members.css?v=20261129-password-1">
 <link rel="stylesheet" href="moderation.css?v=20261129-1">
-<script defer src="members.js?v=20261129-2"></script>
+<script defer src="members.js?v=20261129-password-1"></script>
 </head>
 <body class="subpage members-bg">
 <div class="projector" aria-hidden="true"></div>
@@ -64,6 +64,20 @@
   <div class="members-send-row"><input id="messageText" maxlength="400" required autocomplete="off" placeholder="Say something to the Midway family..."><button type="submit">SEND ↗</button></div>
   <p class="members-small">400 characters max · Please allow 6 seconds between messages. Use “Report” beside a message if it violates the rules.</p>
  </form>
+</section>
+<section id="passwordSection" class="members-rules" hidden aria-labelledby="passwordHeading">
+ <h2 id="passwordHeading">🔐 ACCOUNT SECURITY</h2>
+ <p>Change your temporary password to one only you know. All other active sessions will be signed out.</p>
+ <form id="passwordForm" class="members-security-form">
+  <label for="currentPassword">Current password</label>
+  <input id="currentPassword" type="password" required autocomplete="current-password">
+  <label for="newPassword">New password (12–128 characters)</label>
+  <input id="newPassword" type="password" required minlength="12" maxlength="128" autocomplete="new-password">
+  <label for="confirmPassword">Confirm new password</label>
+  <input id="confirmPassword" type="password" required minlength="12" maxlength="128" autocomplete="new-password">
+  <button type="submit">CHANGE MY PASSWORD</button>
+ </form>
+ <p id="passwordStatus" class="members-small" role="status" aria-live="polite"></p>
 </section>
 <section id="communityRules" class="members-rules" aria-labelledby="rulesHeading">
  <h2 id="rulesHeading">THE MIDWAY RULES</h2>
