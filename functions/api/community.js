@@ -37,9 +37,15 @@ const newSession=async(userId,env)=>{
    .bind(await sha(token),userId,plusDays(7)).run();
  return token;
 };
-const derive=async(password,salt)=>{
- const material=await crypto.subtle.importKey("raw",enc.encode(password),"PBKDF2",false,["deriveBits"]);
- return hex(await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:enc.encode(salt),iterations:210000},material,256));
+// Cloudflare Workers cap a single PBKDF2 derivation at 100,000 rounds.
+// Stack two native 100k-round stages; incorporate a private site pepper.
+const derive=async(password,salt,pepper)=>{
+ const initial=await crypto.subtle.importKey("raw",enc.encode(password+"|"+pepper),"PBKDF2",false,["deriveBits"]);
+ const round1=await crypto.subtle.deriveBits(
+   {name:"PBKDF2",hash:"SHA-256",salt:enc.encode("midway:stage1:"+salt),iterations:100000},initial,256);
+ const stage2=await crypto.subtle.importKey("raw",round1,"PBKDF2",false,["deriveBits"]);
+ return hex(await crypto.subtle.deriveBits(
+   {name:"PBKDF2",hash:"SHA-256",salt:enc.encode("midway:stage2:"+salt),iterations:100000},stage2,256));
 };
 const recent=async(env,key,kind,minutes)=>{
  const row=await db(env).prepare("SELECT COUNT(*) AS n FROM community_attempts WHERE source_hash=? AND kind=? AND created_at>=datetime('now',?)")
@@ -55,14 +61,6 @@ export async function onRequest({request,env}){
  }
  if(!await safeGet(env))return bad("The Midway Members booth is not configured yet.",503);
  try{
- if(method==="GET"&&action==="probe"){
-  const checks={};
-  try{checks.hash=!!(await sha("probe"))}catch(e){checks.hashError=String(e?.name||"fail")}
-  try{checks.users=!!(await db(env).prepare("SELECT count(*) AS n FROM community_users").first())}catch(e){checks.usersError=String(e?.name||"fail")}
-  try{checks.attempts=await recent(env,"probe","login-fail",30)>=0}catch(e){checks.attemptsError=String(e?.name||"fail")}
-  try{checks.derive=!!(await derive("probe","0".repeat(64)))}catch(e){checks.deriveError=String(e?.name||"fail")}
-  return respond(checks);
- }
  if(method==="GET"&&action==="status")return respond({ready:true});
  if(method==="GET"&&action==="me"){
    const u=await current(request,env);return respond({member:u?userView(u):null});
@@ -77,7 +75,7 @@ export async function onRequest({request,env}){
    if(!/^[a-z0-9_]{3,24}$/.test(handle)||name.length<2||name.length>40||/[<>\x00-\x1f]/.test(name)||pass.length<12||pass.length>128||b.adult!==true||b.rules!==true)
      return bad("Use a 3–24 character handle, a 2–40 character name, and a password of at least 12 characters. Confirm both checkboxes.");
    await mark(env,source,"signup");
-   const salt=random();const hash=await derive(pass,salt);
+   const salt=random();const hash=await derive(pass,salt,getSecret(env));
    let result;
    try{result=await db(env).prepare("INSERT INTO community_users(handle,display_name,password_salt,password_hash) VALUES(?,?,?,?)")
       .bind(handle,name,salt,hash).run();}
@@ -93,7 +91,7 @@ export async function onRequest({request,env}){
    const u=await db(env).prepare("SELECT * FROM community_users WHERE handle=? AND is_disabled=0").bind(handle).first();
    // Always perform a full password derivation to make account enumeration harder.
    const salt=u?.password_salt||"0".repeat(64);
-   const digest=await derive(password,salt);
+   const digest=await derive(password,salt,getSecret(env));
    if(!u||digest!==u.password_hash){await mark(env,source,"login-fail");return bad("Invalid handle or password.",401);}
    const token=await newSession(u.id,env);
    return respond({ok:true,member:userView(u)},200,{"set-cookie":"midway_session="+token+cookieOpts});
