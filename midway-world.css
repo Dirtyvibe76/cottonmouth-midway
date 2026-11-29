@@ -34,3 +34,18 @@ body.midway-after-dark .midway-hero::after{content:"";position:absolute;inset:0;
 @media(max-width:900px){.midway-world-controls{top:11px;left:10px}.midway-greeting{top:66px;left:10px;max-width:min(310px,82vw)}.midway-hero .midway-members-link{margin-top:6px}}
 @media(max-width:600px){.midway-world-controls{gap:4px}.midway-world-controls button{min-height:39px;padding:6px 8px;font-size:.74rem}.midway-greeting{top:58px;padding:12px}.midway-greeting p{font-size:.89rem}.midway-passport-summary{padding:12px}}
 @media(prefers-reduced-motion:reduce){.midway-toast,.midway-greeting{transition:none;animation:none}body.midway-after-dark .midway-hero::after{animation:none;transform:none;opacity:.4}}
+
+/* LIVE UNDER THE BIG TOP — glowing marquee without inventing show dates */
+.midway-live-marquee{box-sizing:border-box;width:min(100%,1150px);margin:20px auto;padding:23px clamp(16px,4vw,35px);border:3px double #bb6534;border-radius:8px;text-align:center;background:linear-gradient(145deg,rgba(55,9,15,.96),rgba(12,4,7,.97));color:#ffe0bb;box-shadow:0 0 25px #a3422555,inset 0 0 30px #9b2d1829}
+.midway-live-bulbs{letter-spacing:clamp(.06em,.6vw,.35em);color:#ffca75;text-shadow:0 0 8px #fd6530;white-space:nowrap;overflow:hidden;font-size:clamp(.6rem,1.4vw,1rem);margin-bottom:15px;animation:marquee-flicker 3.4s infinite alternate}
+@keyframes marquee-flicker{0%,95%,100%{opacity:1}96%,98%{opacity:.54}}
+.midway-live-marquee h2{color:#ffbd69;text-shadow:0 0 15px #9e2916;font-size:clamp(1.5rem,3vw,2.6rem);margin:10px 0}
+.midway-live-marquee>strong{display:block;font-size:clamp(1.2rem,2.6vw,1.9rem);margin:18px 0;color:#ffe3b6}
+.midway-live-marquee>p{line-height:1.55}
+.midway-live-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin-top:16px}
+.midway-live-actions a,.midway-live-actions button{display:inline-flex;align-items:center;justify-content:center;min-height:45px;padding:11px 17px;border:1px solid #e9a665;border-radius:5px;background:#812b1c;color:#fff1db;text-decoration:none;font:bold .92rem Georgia,serif;cursor:pointer}
+.midway-live-actions a:hover,.midway-live-actions button:hover{background:#b94325}
+.midway-show-video{width:min(100%,850px);aspect-ratio:16/9;margin:20px auto 0;background:#000}
+.midway-show-video iframe{width:100%;height:100%;border:none}
+.midway-live-actions [hidden],.midway-show-video[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){.midway-live-bulbs{animation:none}}
