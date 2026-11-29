@@ -144,13 +144,36 @@ async function artists(){
   card.append(actions);out.append(card);
  }
 }
+async function songcomments(){
+ const data=await api("mod_song_comments");
+ const out=$("modSongcommentsList");out.replaceChildren();
+ if(!data.comments?.length)return empty(out,"No song comments yet. The audience is quiet.");
+ for(const c of data.comments){
+  const card=el("article","mod-card");
+  const heading=el("div","mod-card-header");
+  heading.append(el("strong","",c.display_name+" (@"+c.handle+")"),el("span","mod-flag",c.song_id));
+  card.append(heading,el("p","mod-message",c.body));
+  appendText(card,"p","Posted",safeTime(c.created_at));
+  if(c.is_removed)card.append(el("strong","mod-flag","REMOVED"));
+  if(c.reports)card.append(el("strong","mod-flag",c.reports+" REPORT(S)"));
+  const acts=el("div","mod-actions");
+  const item={id:c.id,label:"Comment #"+c.id+" on "+c.song_id};
+  if(c.is_removed){
+   if(state.role==="admin")acts.append(btn("RESTORE","mod_song_restore",item));
+  }else{
+   if(c.author_role==="member"||state.role==="admin")acts.append(btn("REMOVE","mod_song_remove",item));
+   if(c.reports)acts.append(btn("DISMISS REPORTS","mod_song_dismiss",item));
+  }
+  card.append(acts);out.append(card);
+ }
+}
 async function overview(){
  const data=await api("mod_overview");state.role=data.role;
  $("artistAdminTab").hidden=state.role!=="admin";
  $("modIdentity").textContent="Signed in as "+state.role.toUpperCase();
  renderStats(data.overview);
 }
-const loads={reports,messages,members,audit,artists};
+const loads={reports,messages,members,audit,artists,songcomments};
 async function refresh(){
  try{await overview();await loads[state.tab]();status("");}
  catch(error){status(error.message,true);if(/access|sign in/i.test(error.message))$("modPanel").hidden=true;}
