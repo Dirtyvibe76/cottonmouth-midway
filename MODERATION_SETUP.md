@@ -38,3 +38,18 @@ In addition to moderator privileges, admins can restore removed messages and app
 - The existing chat and public Big Top application workflows are unchanged.
 
 **Caveat:** No moderation notification email, automated content filter, bulk operations, or staff two-factor authentication is included. Before broad public launch, consider stronger admin authentication, a retention policy, and additional spam controls. Cloudflare dashboard D1 access remains the emergency recovery path.
+
+## Big Top artist approvals
+
+On `/moderation`, sign in as an **administrator** and select **🎪 BIG TOP ARTISTS**. Filter the application inbox by Pending, Approved, Declined, or All. Every submission includes the artist's name, channel, links to their YouTube performances, and optional private contact email. No artist application or contact information is exposed by the staff API to regular members.
+
+- **Approve & feature:** sets the application to `approved`; the public read-only Cloudflare route `/api/bigtop-artists` returns only these approved entries. The existing Big Top front end combines them with its curated `bigtop-artists.json` lineup without adding duplicates by channel.
+- **Decline:** changes status to `declined` and withdraws any dynamically featured entries.
+- **Return to pending:** removes any dynamically approved entry from the public feed, allowing later reconsideration.
+- **Action history:** each change is logged with the staff actor, application ID, timestamp, and optional reason.
+
+The manually featured artists in `bigtop-artists.json` remain separate and cannot be removed through this application inbox. For those, edit the curated file.
+
+The published titles for approved application videos currently use generic names such as “Featured performance 1”; submitted videos and descriptions are otherwise retained. Artist contact email, rate-limiting identifiers, notification status and pending/declined requests are **not** included in public output. Public results have a short cache lifetime, so withdrawing an approved act may take up to roughly 30 seconds to be reflected everywhere.
+
+The artist inbox uses the **existing** `artist_requests` table and `community_moderation_audit` table. No additional database migration is needed.
