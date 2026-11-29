@@ -13,7 +13,7 @@ This uses the same **Cloudflare Pages project** (`cottonmouth-midway`) and the e
 
 ## Community security and limits
 
-- Registration accepts a unique handle, display name, and password (minimum 12 characters); no emails or public member directory. Password hashes use PBKDF2-SHA256 with a random per-user salt and 210,000 iterations.
+- Registration accepts a unique handle, display name, and password (minimum 12 characters); no emails or public member directory. Password hashes use PBKDF2-SHA256 with a random per-user salt and two chained 100,000-iteration stages plus a private server-side pepper.
 - Login uses a random 256-bit token stored **hashed** in D1; HttpOnly, Secure, SameSite=Lax cookie scoped to `/api/community` expires after 7 days. Explicit logout invalidates the server-side session.
 - Username display and chat text are rendered through `textContent`, never unsafe HTML; messages max 400 chars. Guests cannot read chat or send messages.
 - Rate limits: <=4 registrations per connection/24h; <=12 failed sign-ins/connection/30m; one chat every 6 seconds and <=7 posts/member/minute. Has a signup bot trap and origin checks on all POSTs. Abuse may still require manual intervention.
@@ -48,3 +48,5 @@ DELETE FROM community_attempts WHERE created_at<datetime('now','-7 days');
 `role` is reserved for future administrator/moderator capabilities; currently only Cloudflare D1 dashboard operators can moderate. Regular members cannot delete other people's chat or change membership privileges.
 
 **IMPORTANT:** This is a modestly scaled fan chat using D1 and timed polling, not an unrestricted real-time messaging service. For heavy concurrent traffic or complex moderation, migrate the transport to Cloudflare Durable Objects/WebSockets with formal admin controls.
+
+Password hashing uses two serial PBKDF2-HMAC-SHA256 derivations of 100,000 iterations each because the Cloudflare production runtime rejects more than 100,000 in one invocation. A 256-bit Cloudflare secret (\`COMMUNITY_AUTH_SECRET\`) is included as a site-side pepper and must never be exposed in client code. This is not identical to single-pass 200k PBKDF2; protect the secret and schedule a future Argon2id migration as the community grows.
