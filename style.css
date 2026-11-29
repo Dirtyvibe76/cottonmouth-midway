@@ -1043,3 +1043,8 @@ body.gate-entering #midway {
  .merch-display-art{min-height:250px}
  .merch-shop-button{width:100%}
 }
+
+/* Members entrance shortcut: available on desktop without obscuring sign hitboxes */
+.midway-members-link{position:absolute;left:clamp(14px,3vw,55px);bottom:24px;z-index:3;display:flex;align-items:center;justify-content:center;min-height:44px;max-width:310px;padding:10px 18px;box-sizing:border-box;color:#ffdfa8;background:rgba(27,6,9,.89);border:2px solid #df9759;border-radius:6px;text-decoration:none;font-weight:700;letter-spacing:.035em;box-shadow:0 0 14px rgba(172,56,23,.5)}
+.midway-members-link:hover,.midway-members-link:focus-visible{background:#74291b;outline:2px solid #ffe3b5;outline-offset:2px}
+@media(max-width:800px){.midway-members-link{position:static;max-width:330px;margin:12px auto 22px}}
