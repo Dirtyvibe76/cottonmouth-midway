@@ -74,6 +74,7 @@ async function select(t, autoplay=true) {
   const version=++requestVersion;
   audio.pause();audio.removeAttribute("src");audio.load();
   current=t;nowTitle.textContent=t.title;nowAlbum.textContent=t.album;
+  document.dispatchEvent(new CustomEvent("midway-song-selected",{detail:{id:t.id,title:t.title,album:t.album}}));
   seek.value=0;time.textContent="0:00 / 0:00";play.textContent="▶";renderTracks();
   notice("Checking available audio…");
   if(!t.published){play.disabled=true;notice("Audio for this track has not been uploaded to the website yet.");return;}
