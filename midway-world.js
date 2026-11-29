@@ -35,6 +35,15 @@ function render(){
    rows.append(li);
   }
  }
+ const memberBadges=$("memberMidwayBadges");
+ if(memberBadges){
+  memberBadges.replaceChildren();
+  for(const [id,def] of Object.entries(DEFS)){
+   const li=document.createElement("li");
+   li.textContent=(unlocked.has(id)?"✅ "+def.name+" · +"+def.tickets+" tickets":"🔒 "+def.name+" — undiscovered");
+   memberBadges.append(li);
+  }
+ }
  const memberDisplay=$("memberMidwayTickets");
  if(memberDisplay)memberDisplay.textContent=total()+" fictional tickets · "+unlocked.size+" of "+Object.keys(DEFS).length+" discoveries";
 }
@@ -84,6 +93,16 @@ function greet(){
 function setupHome(){
  const hour=new Date().getHours(),isNight=hour>=19||hour<6;
  if(isNight){document.body.classList.add("midway-after-dark");unlock("night",true)}
+ const nightPreview=$("midwayNightPreview");
+ if(nightPreview){
+  if(isNight){nightPreview.textContent="🌕 AFTER DARK";nightPreview.disabled=true;nightPreview.title="The Midway changes automatically after sunset.";}
+  else nightPreview.addEventListener("click",()=>{
+   const night=document.body.classList.toggle("midway-after-dark");
+   nightPreview.setAttribute("aria-pressed",String(night));
+   nightPreview.textContent=night?"🌅 DAY":"🌒 NIGHT";
+   showToast(night?"Night preview enabled — the Midway changes after dark.":"Daylight restored.");
+  });
+ }
  const greetBox=$("midwayGreetingBox");
  $("midwayGreetingClose")?.addEventListener("click",()=>greetBox?.classList.remove("open"));
  $("midwaySpeak")?.addEventListener("click",()=>{
