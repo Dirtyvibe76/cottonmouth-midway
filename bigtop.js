@@ -138,42 +138,64 @@ search.addEventListener("input",render);
 load();
 const application=document.getElementById("artistApplication");
 if(application){
-  application.addEventListener("submit",event=>{
+  const submit=document.getElementById("applySubmit");
+  const status=document.getElementById("applyAvailability");
+  const error=document.getElementById("applyError");
+  const success=document.getElementById("applySuccess");
+  const endpoint="/api/artist-request";
+  async function checkReady(){
+    try{
+      const response=await fetch(endpoint,{method:"GET",cache:"no-store",headers:{Accept:"application/json"}});
+      if(!response.ok)throw Error("not available");
+      const data=await response.json();
+      if(!data.ready)throw Error("not configured");
+      submit.disabled=false;
+      submit.textContent="🎪 SEND MY REQUEST";
+      status.textContent="The Big Top application booth is open.";
+    }catch{
+      submit.disabled=true;
+      submit.textContent="APPLICATIONS TEMPORARILY CLOSED";
+      status.textContent="The application booth is not accepting requests yet. Please check back soon.";
+    }
+  }
+  checkReady();
+  application.addEventListener("submit",async event=>{
     event.preventDefault();
-    const error=document.getElementById("applyError");
-    error.hidden=true;
+    if(submit.disabled)return;
+    error.hidden=true;success.hidden=true;
     const name=document.getElementById("applyName").value.trim();
     const channel=document.getElementById("applyChannel").value.trim();
-    const raw=document.getElementById("applyTracks").value.trim();
-    const about=document.getElementById("applyDescription").value.trim();
-    const urls=raw.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
-    if(!name || !parseChannel(channel)){
-      error.textContent="Please provide an artist name and a valid YouTube channel link.";
-      error.hidden=false;return;
-    }
-    if(urls.length<1 || urls.length>3 || urls.some(u=>!parseVideo(u))){
-      error.textContent="Please provide 1 to 3 valid YouTube video links, one per line.";
+    const videos=document.getElementById("applyTracks").value.trim().split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+    const description=document.getElementById("applyDescription").value.trim();
+    const email=document.getElementById("applyEmail").value.trim();
+    const website=document.getElementById("applyWebsite").value;
+    if(name.length<2||!parseChannel(channel)||videos.length<1||videos.length>3||videos.some(v=>!parseVideo(v))){
+      error.textContent="Enter your artist name, channel, and one to three valid YouTube video links (one per line).";
       error.hidden=false;return;
     }
     if(!document.getElementById("applyPermission").checked){
-      error.textContent="Please confirm you have permission to submit these videos.";
+      error.textContent="Please confirm you have permission to submit the videos.";
       error.hidden=false;return;
     }
-    const title="[Big Top artist request] "+name;
-    const body=[
-      "## Artist name",name,
-      "## Official YouTube channel",channel,
-      "## Suggested videos",...urls.map((url,i)=>(i+1)+". "+url),
-      "## Artist introduction",about||"(No introduction supplied)",
-      "## Permission","I confirm I have permission to submit these videos for promotional consideration.",
-      "## Review status","Pending review — not approved or automatically published."
-    ].join("\n\n");
-    const dest=new URL("https://github.com/Dirtyvibe76/cottonmouth-midway/issues/new");
-    dest.searchParams.set("title",title);
-    dest.searchParams.set("body",body);
-    // No external server receives the form data until the visitor chooses to
-    // publish the pre-filled issue themselves, while logged in to GitHub.
-    window.location.assign(dest.toString());
+    submit.disabled=true;submit.textContent="SENDING REQUEST…";
+    try{
+      const response=await fetch(endpoint,{
+        method:"POST",
+        headers:{"Content-Type":"application/json","Accept":"application/json"},
+        body:JSON.stringify({name,channel,videos,description,email,website,permission:true})
+      });
+      const result=await response.json();
+      if(!response.ok||!result.ok)throw Error(result.error||"The request could not be saved.");
+      success.textContent=result.message||"Request received! The Midway will review your music.";
+      success.hidden=false;
+      application.reset();
+      success.scrollIntoView({behavior:"smooth",block:"nearest"});
+    }catch(err){
+      error.textContent=err.message||"The submission failed. Please try again.";
+      error.hidden=false;
+    }finally{
+      submit.disabled=false;submit.textContent="🎪 SEND MY REQUEST";
+    }
   });
 }
 })();

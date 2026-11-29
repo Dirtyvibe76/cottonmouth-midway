@@ -82,3 +82,10 @@
 .bigtop-apply-button{grid-column:1/-1;min-height:54px;padding:14px 24px;background:#982919;border:2px solid #e9a85c;color:white;font:bold 1.1rem Georgia,serif;border-radius:5px;cursor:pointer;justify-self:start}
 .bigtop-apply-button:hover,.bigtop-apply-button:focus-visible{background:#c44724;outline:2px solid #ffd089;outline-offset:2px}
 @media(max-width:700px){.bigtop-apply-form{grid-template-columns:minmax(0,1fr)}.bigtop-field{grid-column:1/-1}.bigtop-apply-button{width:100%}}
+
+
+/* Login-free submissions */
+.bigtop-hidden-field{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important;opacity:0!important;pointer-events:none!important}
+.bigtop-apply-success{grid-column:1/-1;color:#d9ffc8;background:#16301c;border:1px solid #5cb878;padding:14px;border-radius:5px;margin:0;font-weight:bold;line-height:1.5}
+.bigtop-apply-success[hidden]{display:none}
+.bigtop-apply-button:disabled{opacity:.58;cursor:not-allowed}
