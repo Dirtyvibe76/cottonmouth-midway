@@ -16,8 +16,8 @@ const api=async(action,body)=>{
   return result;
 };
 const setNotice=(msg,error=false)=>{notice.textContent=msg;notice.classList.toggle("members-error",error);notice.hidden=!msg;};
-function showAuth(){member=null;if(poll){clearInterval(poll);poll=null}auth.hidden=false;chat.hidden=true;}
-function showChat(u){member=u;auth.hidden=true;chat.hidden=false;last=0;log.replaceChildren();$("memberIdentity").textContent="Signed in as "+u.name+" (@"+u.handle+")";setNotice("");loadMessages();poll=setInterval(()=>{if(!document.hidden)loadMessages()},6500);}
+function showAuth(){$("staffEntrance").hidden=true;member=null;if(poll){clearInterval(poll);poll=null}auth.hidden=false;chat.hidden=true;}
+function showChat(u){member=u;$("staffEntrance").hidden=!(u.role==="moderator"||u.role==="admin");auth.hidden=true;chat.hidden=false;last=0;log.replaceChildren();$("memberIdentity").textContent="Signed in as "+u.name+" (@"+u.handle+")";setNotice("");loadMessages();poll=setInterval(()=>{if(!document.hidden)loadMessages()},6500);}
 function addMessage(m){
   const row=document.createElement("article");row.className="members-chat-row";
   const head=document.createElement("div");head.className="members-message-top";
