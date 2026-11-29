@@ -121,6 +121,41 @@ export async function onRequest({request,env}){
  }
  const isStaff=me.role==="moderator"||me.role==="admin";
  const isAdmin=me.role==="admin";
+
+ // Applications contain optional private contact details, so only admins can read them.
+ if(action.startsWith("artist_admin_")){
+   if(!isAdmin)return bad("Administrator access required.",403);
+   if(method==="GET"&&action==="artist_admin_list"){
+     const state=String(url.searchParams.get("state")||"pending");
+     if(!["pending","approved","declined","all"].includes(state))return bad("Unknown filter.");
+     const query=state==="all"
+       ?"SELECT id,artist_name,channel_url,videos_json,description,contact_email,status,notification_status,created_at FROM artist_requests ORDER BY id DESC LIMIT 150"
+       :"SELECT id,artist_name,channel_url,videos_json,description,contact_email,status,notification_status,created_at FROM artist_requests WHERE status=? ORDER BY id DESC LIMIT 150";
+     const result=state==="all"?await db(env).prepare(query).all():await db(env).prepare(query).bind(state).all();
+     const artists=(result.results||[]).map(x=>{
+       let videos=[];try{videos=JSON.parse(x.videos_json);}catch{}
+       return {id:x.id,name:x.artist_name,channel:x.channel_url,videos:Array.isArray(videos)?videos:[],
+         description:x.description,email:x.contact_email,status:x.status,notification:x.notification_status,created:x.created_at};
+     });
+     return respond({artists});
+   }
+   if(method==="POST"&&action==="artist_admin_update"){
+     const b=await bodyJson(request);
+     const id=Number(b.id),state=String(b.status||"");
+     if(!Number.isSafeInteger(id)||id<1||!["approved","declined","pending"].includes(state))
+       return bad("Invalid artist request or status.");
+     const existing=await db(env).prepare("SELECT id,status,artist_name FROM artist_requests WHERE id=?").bind(id).first();
+     if(!existing)return bad("Artist application not found.",404);
+     if(state===existing.status)return respond({ok:true,status:state,unchanged:true});
+     // D1 source of truth for approved Big Top artists. Public route reads only approved records.
+     await db(env).prepare("UPDATE artist_requests SET status=? WHERE id=?").bind(state,id).run();
+     const note=String(b.reason||"").trim().slice(0,240);
+     await db(env).prepare("INSERT INTO community_moderation_audit(actor_id,action,target_id,note) VALUES(?,?,?,?)")
+       .bind(me.id,"artist_"+state,id,note).run();
+     return respond({ok:true,status:state});
+   }
+   return bad("Unknown artist management action.",404);
+ }
  if(action.startsWith("mod_")){
    if(!isStaff)return bad("Moderator access required.",403);
    if(method==="GET"&&action==="mod_overview"){
