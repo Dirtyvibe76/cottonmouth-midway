@@ -31,6 +31,7 @@
         gateFlash.classList.remove("show");
         document.body.classList.remove("gate-entering");
         animating = false;
+        document.dispatchEvent(new CustomEvent("midway-entered"));
         window.scrollTo({top: 0, left: 0, behavior: "instant"});
     }
 

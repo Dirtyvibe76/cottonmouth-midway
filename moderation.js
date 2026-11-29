@@ -167,13 +167,31 @@ async function songcomments(){
   card.append(acts);out.append(card);
  }
 }
+function toLocal(iso){
+ if(!iso)return "";
+ const d=new Date(iso);if(!Number.isFinite(d.getTime()))return "";
+ const n=v=>String(v).padStart(2,"0");
+ return d.getFullYear()+"-"+n(d.getMonth()+1)+"-"+n(d.getDate())+"T"+n(d.getHours())+":"+n(d.getMinutes());
+}
+async function shows(){
+ if(state.role!=="admin")throw Error("Only administrators can schedule shows.");
+ const data=await api("midway_show_admin");const show=data.show||{};
+ $("midwayEventTitle").value=show.title||"";
+ $("midwayEventArtist").value=show.artist||"";
+ $("midwayEventUrl").value=show.youtube_url||"";
+ $("midwayEventStart").value=toLocal(show.start_at);
+ $("midwayEventEnd").value=toLocal(show.end_at);
+ $("midwayEventEnabled").checked=!!show.enabled;
+ $("midwayEventStatus").textContent=show.enabled?"The current show is published.":"No live show is published.";
+}
 async function overview(){
  const data=await api("mod_overview");state.role=data.role;
  $("artistAdminTab").hidden=state.role!=="admin";
+ $("midwayShowsTab").hidden=state.role!=="admin";
  $("modIdentity").textContent="Signed in as "+state.role.toUpperCase();
  renderStats(data.overview);
 }
-const loads={reports,messages,members,audit,artists,songcomments};
+const loads={reports,messages,members,audit,artists,songcomments,shows};
 async function refresh(){
  try{await overview();await loads[state.tab]();status("");}
  catch(error){status(error.message,true);if(/access|sign in/i.test(error.message))$("modPanel").hidden=true;}
@@ -210,6 +228,30 @@ for(const b of document.querySelectorAll("[data-artist-state]"))b.addEventListen
  state.artistState=b.dataset.artistState;
  for(const x of document.querySelectorAll("[data-artist-state]"))x.setAttribute("aria-pressed",String(x===b));
  if(state.tab==="artists")refresh();
+});
+$("midwayShowForm").addEventListener("submit",async e=>{
+ e.preventDefault();const button=e.currentTarget.querySelector("[type=submit]");
+ const start=$("midwayEventStart").value,end=$("midwayEventEnd").value;
+ const enabled=$("midwayEventEnabled").checked;
+ const payload={
+  title:$("midwayEventTitle").value.trim(),
+  artist:$("midwayEventArtist").value.trim(),
+  url:$("midwayEventUrl").value.trim(),
+  start:start?new Date(start).toISOString():"",
+  end:end?new Date(end).toISOString():"",
+  enabled
+ };
+ button.disabled=true;
+ try{
+  await api("midway_show_save",payload);
+  $("midwayEventStatus").textContent=enabled?"Show published on the Big Top marquee.":"Schedule saved but not published.";
+ }catch(error){$("midwayEventStatus").textContent=error.message}
+ finally{button.disabled=false}
+});
+$("midwayEventCancel").addEventListener("click",async()=>{
+ if(!confirm("Remove the current show from the public marquee?"))return;
+ try{await api("midway_show_save",{title:"",artist:"",url:"",start:"",end:"",enabled:false});await shows()}
+ catch(error){$("midwayEventStatus").textContent=error.message}
 });
 (async()=>{
  try{

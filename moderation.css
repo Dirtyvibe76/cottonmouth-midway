@@ -50,3 +50,11 @@
 .mod-artist-link{color:#ffe1a2;text-underline-offset:4px;overflow-wrap:anywhere}
 .mod-artist-videos .mod-artist-link{padding:10px 13px;display:inline-flex;min-height:44px;align-items:center;border:1px solid #b36c43;border-radius:5px;background:#3d1613;text-decoration:none}
 .mod-artist-link:hover,.mod-artist-link:focus-visible{color:#fff;outline:2px solid #ffcf86}
+
+/* Owner-only Big Top show scheduler */
+.mod-show-form{display:grid;gap:12px;max-width:760px}
+.mod-show-form>label:not(.mod-show-check){color:#ffe0b0;font-weight:bold}
+.mod-show-form input:not([type=checkbox]){min-width:0;width:100%;box-sizing:border-box;padding:12px;background:#14090b;color:#f5e2ca;border:1px solid #a96943;border-radius:5px;font:1rem Georgia,serif}
+.mod-show-check{display:flex;gap:12px;align-items:center;color:#ffdaa3;line-height:1.5}
+.mod-show-check input{width:20px;height:20px;accent-color:#c54f29}
+#midwayEventStatus{color:#ffd596;line-height:1.5}

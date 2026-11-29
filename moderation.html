@@ -7,8 +7,8 @@
 <title>Midway Staff · Moderator Panel</title>
 <link rel="stylesheet" href="style.css?v=20261129">
 <link rel="stylesheet" href="members.css?v=20261129-1">
-<link rel="stylesheet" href="moderation.css?v=20261129-songcomments-1">
-<script defer src="moderation.js?v=20261129-songcomments-1"></script>
+<link rel="stylesheet" href="moderation.css?v=20261129-living-1">
+<script defer src="moderation.js?v=20261129-living-1"></script>
 </head>
 <body class="subpage members-bg">
 <div class="projector" aria-hidden="true"></div>
@@ -30,6 +30,7 @@
   <button type="button" data-tab="audit" aria-pressed="false">📜 ACTION HISTORY</button>
   <button type="button" data-tab="artists" aria-pressed="false" id="artistAdminTab" hidden>🎪 BIG TOP ARTISTS</button>
   <button type="button" data-tab="songcomments" aria-pressed="false">🎵 SONG COMMENTS</button>
+  <button type="button" data-tab="shows" aria-pressed="false" id="midwayShowsTab" hidden>🔴 LIVE SHOWS</button>
  </nav>
  <section id="modReports" class="mod-section" aria-labelledby="modReportsTitle">
    <h2 id="modReportsTitle">FLAGGED MESSAGES</h2>
@@ -70,6 +71,25 @@
    <p class="members-small">Review recent song comments and flagged posts. Remove violations, dismiss reports, or restore a comment if you are an administrator.</p>
    <div id="modSongcommentsList" class="mod-list"></div>
  </section>
+ <section id="modShows" class="mod-section" aria-labelledby="modShowsTitle" hidden>
+   <h2 id="modShowsTitle">🔴 LIVE UNDER THE BIG TOP</h2>
+   <p class="members-small">Schedule a YouTube premiere or performance to appear on the public Big Top marquee. Times below use the local time zone on this device. Only administrators can publish or change the schedule.</p>
+   <form id="midwayShowForm" class="mod-show-form">
+    <label for="midwayEventTitle">Show / premiere title</label>
+    <input id="midwayEventTitle" maxlength="120" placeholder="Tonight Under the Big Top">
+    <label for="midwayEventArtist">Featured artist</label>
+    <input id="midwayEventArtist" maxlength="80" placeholder="Cottonmouth Clown">
+    <label for="midwayEventUrl">Official YouTube premiere or live-video URL</label>
+    <input id="midwayEventUrl" type="url" maxlength="250" placeholder="https://www.youtube.com/watch?v=...">
+    <label for="midwayEventStart">Show begins (local time)</label>
+    <input id="midwayEventStart" type="datetime-local">
+    <label for="midwayEventEnd">Show ends (local time)</label>
+    <input id="midwayEventEnd" type="datetime-local">
+    <label class="mod-show-check"><input type="checkbox" id="midwayEventEnabled"> Publish this show on the Big Top marquee</label>
+    <div class="mod-actions"><button type="submit">SAVE SHOW SCHEDULE</button><button type="button" id="midwayEventCancel">CLEAR / DISABLE SHOW</button></div>
+    <p id="midwayEventStatus" role="status" aria-live="polite"></p>
+   </form>
+  </section>
  <div id="modConfirm" class="mod-confirm" hidden role="dialog" aria-modal="true" aria-labelledby="modConfirmTitle">
   <div class="mod-confirm-box">
    <h2 id="modConfirmTitle">Confirm moderation action</h2>

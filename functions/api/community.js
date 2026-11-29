@@ -122,6 +122,62 @@ export async function onRequest({request,env}){
  const isStaff=me.role==="moderator"||me.role==="admin";
  const isAdmin=me.role==="admin";
 
+ // Midway discoveries: server-defined one-time fictional ticket awards.
+ const midwayBadges=Object.freeze({
+  entered:10,moon:25,gary:40,night:20,bigtop:15,music:15,
+  games:15,funhouse:15,freakshow:15,merch:15
+ });
+ if(method==="GET"&&action==="midway_progress"){
+  const rows=await db(env).prepare("SELECT badge_id,found_at FROM midway_discoveries WHERE user_id=? ORDER BY found_at")
+    .bind(me.id).all();
+  const badges=(rows.results||[]).filter(r=>Object.hasOwn(midwayBadges,r.badge_id))
+    .map(r=>({id:r.badge_id,at:r.found_at,tickets:midwayBadges[r.badge_id]}));
+  return respond({badges,tickets:badges.reduce((n,b)=>n+b.tickets,0)});
+ }
+ if(method==="POST"&&action==="midway_unlock"){
+  const b=await bodyJson(request);
+  const badge=String(b.badge||"");
+  if(!Object.hasOwn(midwayBadges,badge))return bad("Unknown Midway discovery.");
+  const result=await db(env).prepare("INSERT OR IGNORE INTO midway_discoveries(user_id,badge_id) VALUES(?,?)")
+    .bind(me.id,badge).run();
+  return respond({ok:true,awarded:!!result.meta?.changes,tickets:midwayBadges[badge]});
+ }
+ if(action==="midway_show_admin"||action==="midway_show_save"){
+  if(!isAdmin)return bad("Administrator access required.",403);
+  if(method==="GET"&&action==="midway_show_admin"){
+   const show=await db(env).prepare("SELECT title,artist,youtube_url,start_at,end_at,enabled FROM midway_live_show WHERE id=1").first();
+   return respond({show:show||null});
+  }
+  if(method==="POST"&&action==="midway_show_save"){
+   const b=await bodyJson(request);
+   const title=String(b.title||"").trim(),artist=String(b.artist||"").trim();
+   const link=String(b.url||"").trim(),start=String(b.start||""),end=String(b.end||"");
+   const enabled=b.enabled===true;
+   if(title.length>120||artist.length>80||link.length>250)return bad("Show details are too long.");
+   if(enabled){
+    if(!title||!artist||!link)return bad("Supply the show title, artist, and YouTube link.");
+    let u;try{u=new URL(link);}catch{return bad("Use a valid YouTube link.");}
+    if(u.protocol!=="https:"||!["youtube.com","www.youtube.com","youtu.be"].includes(u.hostname))
+      return bad("Only official YouTube video or live links are supported.");
+    const videoId=u.hostname==="youtu.be"?u.pathname.slice(1):
+      u.pathname==="/watch"?u.searchParams.get("v"):
+      u.pathname.match(/^\/(?:live|shorts)\/([A-Za-z0-9_-]{11})(?:\/|$)/)?.[1];
+    if(!/^[A-Za-z0-9_-]{11}$/.test(videoId||""))return bad("Enter a valid YouTube video or live-show link.");
+    if(!/\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z/.test(start)
+      ||!/\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z/.test(end))return bad("Use valid UTC show times.");
+    const from=Date.parse(start),to=Date.parse(end);
+    if(!Number.isFinite(from)||!Number.isFinite(to)||from>=to||to<Date.now()||to-from>86400000*3)
+      return bad("The scheduled show must end in the future, after its start, within 72 hours.");
+   }
+   await db(env).prepare(`UPDATE midway_live_show SET title=?,artist=?,youtube_url=?,start_at=?,end_at=?,enabled=?,updated_at=datetime('now') WHERE id=1`)
+     .bind(title,artist,link,start,end,enabled?1:0).run();
+   await db(env).prepare("INSERT INTO community_moderation_audit(actor_id,action,target_id,note) VALUES(?,?,?,?)")
+     .bind(me.id,enabled?"midway_show_publish":"midway_show_disable",1,title.slice(0,120)).run();
+   return respond({ok:true});
+  }
+  return bad("Unknown method.",405);
+ }
+
  // Applications contain optional private contact details, so only admins can read them.
  if(action.startsWith("artist_admin_")){
    if(!isAdmin)return bad("Administrator access required.",403);

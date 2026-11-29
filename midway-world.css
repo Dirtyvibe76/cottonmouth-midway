@@ -1,0 +1,56 @@
+/* Cottonmouth's Living Midway — always preserve the aligned SVG hot spots. */
+.midway-hero{isolation:isolate}
+.midway-world-controls{position:absolute;left:clamp(9px,2vw,30px);top:clamp(10px,3vh,34px);z-index:5;display:flex;gap:7px;align-items:center;flex-wrap:wrap;max-width:min(85vw,390px)}
+.midway-world-controls button{background:rgba(25,6,9,.93);border:1px solid #c07748;color:#ffe0a7;padding:9px 11px;min-height:43px;border-radius:5px;font:bold .84rem Georgia,serif;cursor:pointer;box-shadow:0 0 12px #81271766}
+.midway-world-controls button:hover,.midway-world-controls button:focus-visible{background:#8b301c;outline:2px solid #ffce8a}
+.midway-world-controls #midwayMoon,.midway-world-controls #midwayGary{font-size:1.14rem}
+.midway-greeting{position:absolute;z-index:5;left:clamp(12px,2vw,34px);top:clamp(70px,12vh,134px);max-width:min(390px,86vw);padding:16px 18px;color:#ffddaa;border:1px solid #cf7b4b;border-radius:7px;background:rgba(15,4,8,.94);box-shadow:0 0 20px #8f291c99;display:none}
+.midway-greeting.open{display:block;animation:midway-appear .55s ease-out}
+.midway-greeting strong{font-size:.85rem;letter-spacing:.12em;color:#ffc477}
+.midway-greeting p{font-size:1.04rem;line-height:1.55;margin:12px 0}
+.midway-greeting div{display:flex;gap:10px}
+.midway-greeting button,.midway-secret-card button{background:#6e221b;color:#ffddb1;border:1px solid #bc6e43;border-radius:4px;padding:9px 12px;cursor:pointer}
+.midway-ticket-panel{position:fixed;z-index:10002;left:50%;top:50%;transform:translate(-50%,-50%);width:min(540px,calc(100vw - 24px));max-height:min(85vh,800px);overflow:auto;box-sizing:border-box;padding:23px;color:#f9d5a9;border:2px solid #d59253;border-radius:10px;background:linear-gradient(145deg,#2c0c12,#0e0409);box-shadow:0 0 0 100vmax rgba(0,0,0,.77),0 0 45px #ab321f}
+.midway-ticket-title{display:flex;justify-content:space-between;align-items:start;gap:12px}
+.midway-ticket-title h2{margin:0;font-size:clamp(1.25rem,4vw,1.8rem);color:#ffc67e}
+.midway-ticket-title button{background:none;border:1px solid #ab724c;color:#fbd5a8;font-size:1.7rem;cursor:pointer}
+.midway-ticket-panel p{line-height:1.6;color:#ecd0ba}
+.midway-ticket-panel ul{padding:0;list-style:none;display:grid;gap:9px}
+.midway-ticket-panel li{padding:11px 12px;background:#251019;border:1px solid #75422e;line-height:1.35}
+.midway-ticket-panel li.unlocked{border-color:#cc8b4a;color:#ffda9d}
+.midway-ticket-panel li.locked{opacity:.65}
+.midway-ticket-panel[hidden],.midway-secret-dialog[hidden]{display:none!important}
+.midway-secret-dialog{position:fixed;inset:0;z-index:10003;display:grid;place-items:center;background:rgba(0,0,0,.85);padding:18px}
+.midway-secret-card{width:min(480px,92vw);box-sizing:border-box;text-align:center;padding:28px;background:linear-gradient(#33080a,#090305);color:#eacbaa;border:2px solid #9f342b;box-shadow:0 0 50px #7c1e1e}
+.midway-secret-card h2{letter-spacing:.15em;color:#f5a76a}.midway-secret-card p{line-height:1.75}
+.midway-toast{position:fixed;right:16px;bottom:18px;max-width:min(360px,calc(100vw - 32px));padding:13px 17px;z-index:10004;pointer-events:none;background:#221016;border:2px solid #d39453;border-radius:6px;color:#ffe2b0;box-shadow:0 0 20px #a3422980;transform:translateY(130%);opacity:0;transition:transform .35s ease,opacity .35s ease}
+.midway-toast.visible{transform:translateY(0);opacity:1}
+@keyframes midway-appear{from{opacity:0;transform:translateY(-15px)}to{opacity:1;transform:translateY(0)}}
+body.midway-after-dark .midway-scene{filter:brightness(.73) saturate(.8) contrast(1.15)}
+body.midway-after-dark .midway-hero::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;background:radial-gradient(ellipse at 45% 95%,rgba(214,199,177,.16),transparent 65%),linear-gradient(to top,rgba(27,14,20,.38),transparent 65%);animation:midway-fog 18s ease-in-out infinite alternate}
+@keyframes midway-fog{from{opacity:.4;transform:translateX(-1.5%)}to{opacity:.9;transform:translateX(1.5%)}}
+.midway-greeting button:focus-visible,.midway-ticket-panel button:focus-visible,.midway-secret-card button:focus-visible{outline:3px solid #ffe0a6}
+.midway-passport-summary{margin:14px auto;padding:18px 21px;width:min(100%,1100px);box-sizing:border-box;border:1px solid #c47a40;border-radius:6px;background:#221012;color:#ffc580;text-align:center}
+@media(max-width:900px){.midway-world-controls{top:11px;left:10px}.midway-greeting{top:66px;left:10px;max-width:min(310px,82vw)}.midway-hero .midway-members-link{margin-top:6px}}
+@media(max-width:600px){.midway-world-controls{gap:4px}.midway-world-controls button{min-height:39px;padding:6px 8px;font-size:.74rem}.midway-greeting{top:58px;padding:12px}.midway-greeting p{font-size:.89rem}.midway-passport-summary{padding:12px}}
+@media(prefers-reduced-motion:reduce){.midway-toast,.midway-greeting{transition:none;animation:none}body.midway-after-dark .midway-hero::after{animation:none;transform:none;opacity:.4}}
+
+/* LIVE UNDER THE BIG TOP — glowing marquee without inventing show dates */
+.midway-live-marquee{box-sizing:border-box;width:min(100%,1150px);margin:20px auto;padding:23px clamp(16px,4vw,35px);border:3px double #bb6534;border-radius:8px;text-align:center;background:linear-gradient(145deg,rgba(55,9,15,.96),rgba(12,4,7,.97));color:#ffe0bb;box-shadow:0 0 25px #a3422555,inset 0 0 30px #9b2d1829}
+.midway-live-bulbs{letter-spacing:clamp(.06em,.6vw,.35em);color:#ffca75;text-shadow:0 0 8px #fd6530;white-space:nowrap;overflow:hidden;font-size:clamp(.6rem,1.4vw,1rem);margin-bottom:15px;animation:marquee-flicker 3.4s infinite alternate}
+@keyframes marquee-flicker{0%,95%,100%{opacity:1}96%,98%{opacity:.54}}
+.midway-live-marquee h2{color:#ffbd69;text-shadow:0 0 15px #9e2916;font-size:clamp(1.5rem,3vw,2.6rem);margin:10px 0}
+.midway-live-marquee>strong{display:block;font-size:clamp(1.2rem,2.6vw,1.9rem);margin:18px 0;color:#ffe3b6}
+.midway-live-marquee>p{line-height:1.55}
+.midway-live-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin-top:16px}
+.midway-live-actions a,.midway-live-actions button{display:inline-flex;align-items:center;justify-content:center;min-height:45px;padding:11px 17px;border:1px solid #e9a665;border-radius:5px;background:#812b1c;color:#fff1db;text-decoration:none;font:bold .92rem Georgia,serif;cursor:pointer}
+.midway-live-actions a:hover,.midway-live-actions button:hover{background:#b94325}
+.midway-show-video{width:min(100%,850px);aspect-ratio:16/9;margin:20px auto 0;background:#000}
+.midway-show-video iframe{width:100%;height:100%;border:none}
+.midway-live-actions [hidden],.midway-show-video[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){.midway-live-bulbs{animation:none}}
+
+.midway-member-badges{margin:14px auto 0;border:1px solid #9e603c;border-radius:6px;padding:12px;text-align:left}
+.midway-member-badges summary{cursor:pointer;color:#ffda9d;font-weight:700;letter-spacing:.06em}
+.midway-member-badges ul{margin:12px 0 0;padding-left:24px;color:#eecbb0;line-height:1.75}
+.midway-world-controls button:disabled{opacity:.75;cursor:default}
