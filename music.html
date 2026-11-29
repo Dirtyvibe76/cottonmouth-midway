@@ -6,7 +6,8 @@
 <meta name="theme-color" content="#100807">
 <meta name="description" content="Listen to Cottonmouth Clown in the Midway Music Tent: a private in-site jukebox for Carnival of Chaos and Midway of Marvels.">
 <title>Music Tent — Cottonmouth Clown</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=20261129-comments-1">
+<link rel="stylesheet" href="song-comments.css?v=20261129-comments-1">
 </head>
 <body class="subpage music-tent-bg">
 <main class="subpage-wrap music-page jukebox-page">
@@ -44,6 +45,27 @@
       <ol id="trackList" class="jukebox-list"></ol>
     </div>
   </section>
+  <section id="songComments" class="song-comments" aria-labelledby="commentsHeading">
+    <div class="song-comments-heading">
+      <p class="jukebox-eyebrow">THE AUDIENCE SPEAKS</p>
+      <h2 id="commentsHeading">💬 SONG COMMENTS</h2>
+      <p id="commentsTrack">Choose a track in the jukebox to read what the Midway family thinks.</p>
+    </div>
+    <p id="commentsStatus" class="song-comments-status" role="status" aria-live="polite"></p>
+    <div id="commentsList" class="song-comments-list" aria-label="Comments about the selected song"></div>
+    <button id="commentsMore" class="song-comments-more" type="button" hidden>LOAD OLDER COMMENTS</button>
+    <div id="commentsAuth" class="song-comments-auth" hidden>
+      <p>Want to leave your mark on this track? <a href="members.html">Join the Midway family or sign in</a> to comment.</p>
+    </div>
+    <form id="commentForm" class="song-comments-form" hidden>
+      <label for="commentText">Leave a comment <span id="commentsUser" class="song-comments-user"></span></label>
+      <textarea id="commentText" rows="3" maxlength="500" required placeholder="What did this song make you feel?"></textarea>
+      <div class="song-comments-actions">
+        <span>500 characters max · Keep it respectful.</span>
+        <button id="commentSubmit" type="submit">🎟 POST COMMENT</button>
+      </div>
+    </form>
+  </section>
   <section class="latest-music">
     <h2>MORE FROM THE MIDWAY</h2>
     <p>New singles and collaborations appear on the official artist channel. The internal jukebox plays files served directly from this site—not embedded YouTube videos.</p>
@@ -52,6 +74,7 @@
   <footer class="jukebox-footer">© 2026 Broken Carousel Productions LLC · Cottonmouth Clown</footer>
 </main>
 <script src="music-library.js"></script>
-<script src="music-player.js"></script>
+<script src="music-player.js?v=20261129-comments-1"></script>
+<script src="song-comments.js?v=20261129-comments-1"></script>
 </body>
 </html>
