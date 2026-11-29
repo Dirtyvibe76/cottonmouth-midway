@@ -105,6 +105,18 @@ body{overflow-x:hidden}button,a{font:inherit}button{cursor:pointer}button:focus-
 .fh-hud{padding:10px}.fh-back,.fh-sound{font-size:.7rem;padding:9px}
 }
 @media(prefers-reduced-motion:reduce){.fh-scene,.fh-world,.fh-hotspot,.fh-hall,.fh-progress{transition:none!important}.fh-fog,.fh-cylinder{animation:none!important}}
+
+/* Original rendered Funhouse artwork — preserve it instead of redrawing the building with CSS. */
+.fh-actual-exterior{background:#070506 url("assets/images/funhouse-original.png?v=830972a3") center/cover no-repeat}
+.fh-actual-exterior::before{content:"";position:absolute;inset:0;background:url("assets/images/funhouse-original.png?v=830972a3") center/cover no-repeat;filter:blur(20px) brightness(.32);transform:scale(1.07)}
+.fh-art-scene{position:absolute;inset:0;width:100%;height:100%;z-index:3;filter:brightness(.93)}
+.fh-mouth-link{cursor:pointer}
+.fh-mouth-link path{stroke:transparent;stroke-width:8;transition:stroke .2s,fill .2s}
+.fh-mouth-link:hover path,.fh-mouth-link:focus path{stroke:#e9a65377;fill:#ffd08012}
+.fh-image-enter{position:absolute;z-index:30;left:50%;bottom:6%;transform:translateX(-50%);padding:12px 22px;background:#100809d9;color:#f7cb8c;border:1px solid #a66c36;box-shadow:0 0 22px #000;font-size:clamp(.8rem,1.2vw,1rem);font-weight:bold;letter-spacing:.06em;white-space:nowrap;cursor:pointer}
+.fh-image-enter:hover{background:#541912;color:white}
+.fh-actual-exterior .fh-fog{opacity:.18;pointer-events:none}
+@media(max-width:700px){.fh-art-scene{width:100%;height:100%}.fh-image-enter{bottom:17%;white-space:normal;max-width:80%;text-align:center}.fh-actual-exterior{background-position:center}}
 </style>
 </head>
 <body>
@@ -118,9 +130,13 @@ body{overflow-x:hidden}button,a{font:inherit}button{cursor:pointer}button:focus-
 <div id="progress" class="fh-progress"></div><div class="fh-status" id="status">THE DOORS ARE OPEN · 0 / 5</div>
 <main>
 <section class="fh-scene is-active" data-scene="0" aria-label="Funhouse exterior" aria-hidden="false">
-<div class="fh-world fh-exterior"><div class="fh-facade"></div><div class="fh-marquee">FUNHOUSE</div><div class="fh-mouth-arch" aria-hidden="true"><div class="fh-arch-teeth"></div><div class="fh-arch-eyes"><i></i><i></i></div></div><div class="fh-fog"></div></div>
-<button class="fh-hotspot" style="top:63%;left:50%;transform:translateX(-50%)" data-next="1">ENTER THE FUNHOUSE →</button>
-<div class="fh-caption"><h1>THE FUNHOUSE</h1><p>Step through the mouth. The Midway looks different from the inside.</p></div>
+<div class="fh-world fh-actual-exterior">
+<svg class="fh-art-scene" viewBox="0 0 1648 928" preserveAspectRatio="xMidYMid meet" role="group" aria-label="The realistic Funhouse façade with Cottonmouth's enormous glowing-eyed clown face. Enter through the open mouth.">
+<image href="assets/images/funhouse-original.png?v=830972a3" x="0" y="0" width="1648" height="928" preserveAspectRatio="none"/>
+<a href="#enter" class="fh-mouth-link" aria-label="Enter the Funhouse through the clown's mouth"><title>Enter through the mouth</title><path d="M 630 500 Q 810 461 1033 494 L 1045 842 Q 832 910 607 843 Z" fill="transparent" /></a>
+</svg>
+<div class="fh-fog"></div></div>
+<button class="fh-image-enter" data-next="1" type="button" aria-label="Enter through the clown's mouth">ENTER THROUGH THE MOUTH →</button>
 </section>
 <section class="fh-scene" data-scene="1" aria-label="Hall of Mirrors" aria-hidden="true">
 <div class="fh-world fh-interior fh-mirror-chamber">
@@ -168,6 +184,7 @@ const labels=['THE GATES','HALL OF MIRRORS','THE VORTEX','THE CROOKED ROOM','THE
 let current=0,sound=false,audio;
 function note(freq=130,dur=.14){if(!sound)return;try{audio??=new(window.AudioContext||window.webkitAudioContext)();const oscillator=audio.createOscillator(),vol=audio.createGain();oscillator.type='sine';oscillator.frequency.value=freq;vol.gain.setValueAtTime(.025,audio.currentTime);vol.gain.exponentialRampToValueAtTime(.001,audio.currentTime+dur);oscillator.connect(vol).connect(audio.destination);oscillator.start();oscillator.stop(audio.currentTime+dur)}catch(e){}}
 function switchTo(n){if(!Number.isInteger(n)||n<0||n>=scenes.length)return;scenes.forEach((s,i)=>{s.classList.toggle('is-active',i===n);s.setAttribute('aria-hidden',String(i!==n));s.querySelectorAll('button,a').forEach(el=>{if(i===n)el.removeAttribute('tabindex');else el.setAttribute('tabindex','-1')})});current=n;location.textContent='ATTRACTION 02 · '+labels[n];progress.style.width=(n/5*100)+'%';status.textContent='THE FUNHOUSE · '+n+' / 5';document.getElementById('mirror-message').hidden=true;document.getElementById('door-message').hidden=true;document.getElementById('tilt-message').hidden=true;window.scrollTo({top:0,behavior:'instant'});note(n===5?460:165+n*35,.2);if(n===5){try{localStorage.setItem('cottonmouth_funhouse_completed','1')}catch(e){}}}
+document.querySelector('.fh-mouth-link').addEventListener('click',e=>{e.preventDefault();switchTo(1)});
 document.querySelectorAll('[data-next]').forEach(btn=>btn.addEventListener('click',()=>switchTo(Number(btn.dataset.next))));
 document.querySelectorAll('[data-message]').forEach(btn=>btn.addEventListener('click',()=>{const el=document.getElementById('mirror-message');el.textContent=btn.dataset.message;el.hidden=false;note(280,.29)}));
 document.querySelectorAll('[data-door]').forEach(btn=>btn.addEventListener('click',()=>{if(btn.dataset.door==='right'){switchTo(5)}else{const el=document.getElementById('door-message');el.textContent=['That passage circles right back to you.','A whisper comes from behind the door: “Not this way.”','A brick wall. Someone is laughing on the other side.'][Math.floor(Math.random()*3)];el.hidden=false;note(83,.32)}}));
