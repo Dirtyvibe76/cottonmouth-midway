@@ -1,6 +1,6 @@
 (()=>{"use strict";
 const $=id=>document.getElementById(id);
-const state={role:null,tab:"reports",pending:null};
+const state={role:null,tab:"reports",pending:null,artistState:"pending"};
 const status=(message,isError=false)=>{const e=$("modStatus");e.textContent=message;e.classList.toggle("members-error",isError);e.hidden=!message;};
 const api=async(action,body)=>{
  const isPost=body!==undefined;
@@ -111,12 +111,46 @@ async function audit(){
   out.append(row);
  }
 }
+
+const link=(url,label)=>{
+ const a=el("a","mod-artist-link",label);a.href=url;a.target="_blank";a.rel="noopener noreferrer";return a;
+};
+async function artists(){
+ if(state.role!=="admin")throw Error("Only administrators can review artist applications.");
+ const data=await api("artist_admin_list&state="+encodeURIComponent(state.artistState));
+ const out=$("modArtistsList");out.replaceChildren();
+ if(!data.artists?.length)return empty(out,"No "+(state.artistState==="all"?"":state.artistState+" ")+"artist requests to review.");
+ for(const item of data.artists){
+  const card=el("article","mod-card");
+  const head=el("div","mod-card-header");
+  head.append(el("h3","",item.name),el("span","mod-flag",String(item.status).toUpperCase()));
+  card.append(head);
+  appendText(card,"p","Submitted",safeTime(item.created));
+  appendText(card,"p","Email notification",item.notification);
+  if(item.description)appendText(card,"p","Artist introduction",item.description);
+  const channel=el("p","mod-detail");channel.append(el("strong","","YouTube channel: "),link(item.channel,item.channel));card.append(channel);
+  const videoList=el("div","mod-artist-videos");
+  for(const [index,url] of (item.videos||[]).entries()){
+   if(typeof url!=="string"||!/^https:\/\/www\.youtube\.com\/watch\?v=[A-Za-z0-9_-]{11}$/.test(url))continue;
+   videoList.append(link(url,"▶ PERFORMANCE "+(index+1)+" ↗"));
+  }
+  card.append(videoList);
+  if(item.email)appendText(card,"p","Reply email (private)",item.email);
+  const actions=el("div","mod-actions");
+  const record={id:item.id,label:item.name+" (request #"+item.id+")"};
+  if(item.status!=="approved")actions.append(btn("✓ APPROVE & FEATURE","artist_admin_update",record,{status:"approved"}));
+  if(item.status!=="declined")actions.append(btn("DECLINE REQUEST","artist_admin_update",record,{status:"declined"}));
+  if(item.status!=="pending")actions.append(btn("RETURN TO PENDING","artist_admin_update",record,{status:"pending"}));
+  card.append(actions);out.append(card);
+ }
+}
 async function overview(){
  const data=await api("mod_overview");state.role=data.role;
+ $("artistAdminTab").hidden=state.role!=="admin";
  $("modIdentity").textContent="Signed in as "+state.role.toUpperCase();
  renderStats(data.overview);
 }
-const loads={reports,messages,members,audit};
+const loads={reports,messages,members,audit,artists};
 async function refresh(){
  try{await overview();await loads[state.tab]();status("");}
  catch(error){status(error.message,true);if(/access|sign in/i.test(error.message))$("modPanel").hidden=true;}
@@ -149,6 +183,11 @@ $("modApply").addEventListener("click",async()=>{
 $("refreshMod").addEventListener("click",refresh);
 $("memberSearch").addEventListener("submit",e=>{e.preventDefault();selectTab("members");});
 for(const b of document.querySelectorAll(".mod-tabs [data-tab]"))b.addEventListener("click",()=>selectTab(b.dataset.tab));
+for(const b of document.querySelectorAll("[data-artist-state]"))b.addEventListener("click",()=>{
+ state.artistState=b.dataset.artistState;
+ for(const x of document.querySelectorAll("[data-artist-state]"))x.setAttribute("aria-pressed",String(x===b));
+ if(state.tab==="artists")refresh();
+});
 (async()=>{
  try{
   const current=await api("me");

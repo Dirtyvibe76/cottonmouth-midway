@@ -105,6 +105,22 @@ async function load() {
     if(!response.ok)throw new Error("Lineup could not be loaded.");
     const data=await response.json();
     if(!Array.isArray(data.artists))throw new Error("The lineup configuration is invalid.");
+    // Approved submissions are served by Cloudflare D1; keep existing curated
+    // GitHub artists as a fallback if the database endpoint is unavailable.
+    let approved=[];
+    try{
+      const live=await fetch("/api/bigtop-artists",{cache:"no-store"});
+      if(live.ok){
+        const result=await live.json();
+        if(Array.isArray(result.artists))approved=result.artists;
+      }
+    }catch{ /* Preserve the established manually curated lineup. */ }
+    const channels=new Set(data.artists.map(a=>typeof a?.channel==="string"?a.channel.replace(new RegExp("/$"),"").toLowerCase():""));
+    for(const a of approved){
+      if(!a||typeof a.channel!=="string")continue;
+      const key=a.channel.replace(new RegExp("/$"),"").toLowerCase();
+      if(!channels.has(key)){data.artists.push(a);channels.add(key);}
+    }
     artists=data.artists.map(a=>{
       if(!a || typeof a.name!=="string" || !a.name.trim() || !parseChannel(a.channel))return null;
       const videos=Array.isArray(a.videos)?a.videos.filter(v=>v&&typeof v.title==="string"&&v.title.trim()&&typeof v.url==="string"&&parseVideo(v.url)):[];

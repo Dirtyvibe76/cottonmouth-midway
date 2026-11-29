@@ -7,8 +7,8 @@
 <title>Midway Staff · Moderator Panel</title>
 <link rel="stylesheet" href="style.css?v=20261129">
 <link rel="stylesheet" href="members.css?v=20261129-1">
-<link rel="stylesheet" href="moderation.css?v=20261129-1">
-<script defer src="moderation.js?v=20261129-1"></script>
+<link rel="stylesheet" href="moderation.css?v=20261129-artists-1">
+<script defer src="moderation.js?v=20261129-artists-1"></script>
 </head>
 <body class="subpage members-bg">
 <div class="projector" aria-hidden="true"></div>
@@ -28,6 +28,7 @@
   <button type="button" data-tab="messages" aria-pressed="false">💬 MESSAGES</button>
   <button type="button" data-tab="members" aria-pressed="false">🎟 MEMBERS</button>
   <button type="button" data-tab="audit" aria-pressed="false">📜 ACTION HISTORY</button>
+  <button type="button" data-tab="artists" aria-pressed="false" id="artistAdminTab" hidden>🎪 BIG TOP ARTISTS</button>
  </nav>
  <section id="modReports" class="mod-section" aria-labelledby="modReportsTitle">
    <h2 id="modReportsTitle">FLAGGED MESSAGES</h2>
@@ -51,6 +52,17 @@
  <section id="modAudit" class="mod-section" aria-labelledby="modAuditTitle" hidden>
    <h2 id="modAuditTitle">RECENT STAFF ACTIONS</h2>
    <div id="modAuditList" class="mod-list"></div>
+ </section>
+ <section id="modArtists" class="mod-section" aria-labelledby="modArtistsTitle" hidden>
+   <h2 id="modArtistsTitle">BIG TOP · ARTIST REQUESTS</h2>
+   <p class="members-small">Review submitted YouTube channels and videos. Approving publishes the artist to the public Big Top automatically. Declining or returning an application to pending removes it from the approved lineup. Existing manually featured artists are unaffected.</p>
+   <div class="mod-actions mod-artist-filters" role="group" aria-label="Artist application filters">
+    <button type="button" data-artist-state="pending" aria-pressed="true">PENDING</button>
+    <button type="button" data-artist-state="approved" aria-pressed="false">APPROVED</button>
+    <button type="button" data-artist-state="declined" aria-pressed="false">DECLINED</button>
+    <button type="button" data-artist-state="all" aria-pressed="false">ALL</button>
+   </div>
+   <div id="modArtistsList" class="mod-list"></div>
  </section>
  <div id="modConfirm" class="mod-confirm" hidden role="dialog" aria-modal="true" aria-labelledby="modConfirmTitle">
   <div class="mod-confirm-box">
