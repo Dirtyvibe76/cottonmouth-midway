@@ -55,3 +55,12 @@
  .midway-members-link{position:static;margin:14px auto;max-width:360px}
 }
 @media(prefers-reduced-motion:reduce){.members-page{scroll-behavior:auto}}
+
+/* Authenticated account security */
+.members-security-form{display:grid;gap:10px;width:min(100%,520px)}
+.members-security-form label{color:#ffe0b1;font-weight:700}
+.members-security-form input{padding:12px 14px;background:#16080d;border:1px solid #b96b42;border-radius:5px;color:white;font:1rem Georgia,serif;max-width:100%;box-sizing:border-box}
+.members-security-form button{min-height:45px;padding:11px 16px;background:#a72d1b;border:2px solid #dc9551;color:#fff6e9;border-radius:5px;font:bold 1rem Georgia,serif;cursor:pointer}
+.members-security-form button:disabled{opacity:.6}
+.members-security-form input:focus-visible,.members-security-form button:focus-visible{outline:3px solid #ffe0a0;outline-offset:2px}
+#passwordSection[hidden]{display:none!important}
