@@ -4,7 +4,8 @@ const state={role:null,tab:"reports",pending:null};
 const status=(message,isError=false)=>{const e=$("modStatus");e.textContent=message;e.classList.toggle("members-error",isError);e.hidden=!message;};
 const api=async(action,body)=>{
  const isPost=body!==undefined;
- const url="/api/community?action="+encodeURIComponent(action);
+ const [endpoint,...extra]=action.split("&");
+ const url="/api/community?action="+encodeURIComponent(endpoint)+(extra.length?"&"+extra.join("&"):"");
  const response=await fetch(url,{method:isPost?"POST":"GET",credentials:"same-origin",cache:"no-store",
   headers:isPost?{"content-type":"application/json","accept":"application/json"}:{"accept":"application/json"},
   ...(isPost?{body:JSON.stringify(body)}:{})});
